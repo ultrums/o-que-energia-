@@ -103,7 +103,7 @@ b{color:#fff;font-weight:600}
 .fh em{margin-left:auto;font:600 15px sans-serif;font-style:normal;color:#fff;letter-spacing:.05em}
 .fr{display:flex;align-items:center;gap:16px}.fr span{font:12px/1.5 sans-serif;color:#9fb6c8}
 .big{font:300 48px sans-serif;color:#fff;text-shadow:0 0 20px #48aaff66}
-.ls{background:repeating-linear-gradient(45deg,#1b2a38 0 4px,#0c1620 4px 8px)}
+.bar .ls{background:repeating-linear-gradient(45deg,#1b2a38 0 4px,#0c1620 4px 8px);flex:0 0 auto;width:auto;min-width:0;display:block;padding:0;letter-spacing:0}
 .st3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .st3>div{padding:12px 10px;border-radius:12px;border:1px solid;background:#030a11}
 .st3 small{display:block;font:8px/1.5 sans-serif;letter-spacing:.12em;margin-bottom:6px}
@@ -516,11 +516,807 @@ button,.btn,.chip,.tool,.ar,.pf2,.vol,.orbs i{touch-action:manipulation}
 #ld #ph{min-height:1.5em;padding-inline:8px}
 @media(max-width:420px){#ld .ls{letter-spacing:.2em;padding-left:.2em}#ld>div{padding-inline:12px}}
 
+
+/* ===== correções da página 7, lente e dock ===== */
+.lens{box-sizing:border-box!important;width:max-content;max-width:calc(100vw - 56px)!important;overflow:hidden!important;white-space:normal!important;overflow-wrap:anywhere;z-index:7;pointer-events:none}
+.lens>div{display:block!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box}
+#knob{width:28px;height:28px;max-width:28px;max-height:28px;box-sizing:border-box}
+#lan,#lan *{box-sizing:border-box}
+#toolMenu{display:grid}
+.dock{left:auto;right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));translate:0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.dock:not(.expanded) .tool:not(#toolMenu){display:none}
+.dock.expanded .tool:not(#toolMenu){display:grid;animation:toolIn .32s var(--e) both}
+.dock.expanded #toolMenu{background:#0c2a42;border-color:#8fd0ff}
+.mob .dock{left:auto!important;right:calc(8px + env(safe-area-inset-right,0px))!important;bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;translate:0 0!important;flex-direction:column;align-items:center;gap:8px;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.mob .dock .tool{width:42px;height:42px}
+.mob .dock:not(.expanded) .tool:not(#toolMenu){display:none}
+.mob .dock.expanded .tool:not(#toolMenu){display:grid}
+@media(max-width:390px){.mob .dock{right:6px!important}.mob .dock .tool{width:39px;height:39px}}
+
+
+/* tutorial: destaque para virar páginas */
+.ib .page-hint{margin-top:15px;padding:12px 13px;border:1px solid #367eae;border-radius:12px;background:linear-gradient(110deg,#0d3552,#071725);color:#e5f5ff;box-shadow:0 0 22px #48aaff20}
+.ib .page-hint b{display:block;color:#8fd4ff;font-size:10px;letter-spacing:.16em;margin-bottom:5px}
+.ib .page-hint strong{display:inline-grid;place-items:center;width:22px;height:22px;margin:0 3px;border-radius:7px;background:#17496d;color:#fff;font-size:15px}
+.nav{transition:filter .3s,background .3s}
+.nav .ar{position:relative;min-width:64px;width:auto;height:48px;padding:0 14px;border-radius:15px;background:linear-gradient(145deg,#0b263b,#030b12);font-size:22px;box-shadow:0 5px 18px #0009}
+.nav .ar:after{display:block;font:700 8px/1.2 sans-serif;letter-spacing:.12em;color:#9bc9e8;margin-top:2px;white-space:nowrap}
+#pv:after{content:"VOLTAR"} #nx:after{content:"PRÓXIMA"}
+.nav-guide{z-index:21!important;background:linear-gradient(transparent,#061421 28%,#061421ef)!important;filter:drop-shadow(0 0 15px #48aaff66)}
+.nav-guide .ar{border-color:#8bd5ff;box-shadow:0 0 0 3px #48aaff22,0 0 28px #48aaff88;animation:navGuidePulse 1.4s ease-in-out infinite}
+.nav-guide #nx{background:linear-gradient(135deg,#174e75,#09243a);transform:scale(1.08)}
+@keyframes navGuidePulse{50%{box-shadow:0 0 0 7px #48aaff10,0 0 34px #48aaffbb}}
+/* barra de carga: núcleo de energia */
+.power-track{position:relative;width:min(360px,calc(100vw - 76px));height:9px;margin:24px auto 0;border:1px solid #275678;border-radius:99px;background:linear-gradient(90deg,#06121d,#0b1e2d);box-shadow:inset 0 2px 5px #000c,0 0 14px #48aaff16;overflow:visible}
+.power-fill{position:relative;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1c6ca8 0%,#69c8ff 48%,#e9faff 100%);box-shadow:0 0 9px #48aaff,0 0 22px #48aaff88,0 0 42px #48aaff44;transition:width .12s linear}
+.power-fill:after{content:"";position:absolute;inset:-4px 0;border-radius:inherit;background:linear-gradient(90deg,transparent,#dff7ffcc,transparent);filter:blur(5px);opacity:var(--pulse,.4)}
+.power-core{position:absolute;top:50%;left:0;width:17px;height:17px;border-radius:50%;translate:-50% -50%;background:radial-gradient(circle,#fff 0 16%,#a8e4ff 35%,#319eea 68%,transparent 72%);box-shadow:0 0 12px 4px #70caff,0 0 28px 9px #278deaaa;pointer-events:none;transition:left .12s linear}
+.power-track.charged{box-shadow:0 0 18px #7ed5ff,0 0 42px #329feaaa;animation:powerSurge .75s ease-in-out 2}
+.power-track.charged .power-core{box-shadow:0 0 18px 8px #e5faff,0 0 45px 18px #48aaff,0 0 80px 28px #278deaaa}
+@keyframes powerSurge{50%{filter:brightness(1.8);transform:scaleY(1.5)}}
+@media(max-width:600px){
+ .nav{left:auto;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:auto;padding:8px 10px;gap:9px;border:1px solid #1d4968;border-radius:18px;background:linear-gradient(145deg,#061522f2,#02070cf5);box-shadow:0 8px 30px #000b;justify-content:flex-end}
+ .nav #pd{display:none}
+ .nav .ar{min-width:66px;height:52px;padding:0 10px;border-radius:14px}
+ .ib{right:12px;width:min(330px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto}
+ .nav-guide{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:9px;gap:10px}
+}
+
+
+
+/* ===== ULTRUM ULTIMATO · correção do medidor e navegação mobile ===== */
+/* O segmento dissipado do medidor nunca pode herdar o layout do subtítulo. */
+#st .bar .ls{
+  display:block!important;
+  flex:0 0 auto!important;
+  min-width:0;
+  max-width:100%;
+  height:100%;
+  margin:0;
+  padding:0!important;
+  background:repeating-linear-gradient(45deg,#1b2a38 0 4px,#0c1620 4px 8px)!important;
+  letter-spacing:0!important;
+  line-height:normal!important;
+  animation:none!important;
+}
+#st .bar{display:flex;overflow:hidden;isolation:isolate}
+#st .bar>span{min-width:0;flex-shrink:1}
+
+/* Navegação maior, sempre dentro da área confortável do polegar. */
+.nav{
+  gap:clamp(14px,3vw,26px);
+}
+.nav .ar{
+  min-width:74px;
+  width:74px;
+  height:58px;
+  border-radius:18px;
+  font-size:27px;
+  border:1px solid #4a91c2;
+  background:linear-gradient(145deg,#10324d,#04101b 78%);
+  box-shadow:0 7px 24px #000c, inset 0 1px 0 #bfe6ff18, 0 0 18px #48aaff18;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s,box-shadow .28s,opacity .28s;
+}
+.nav .ar:after{font-size:8px;letter-spacing:.16em}
+.nav .ar:hover{
+  transform:translateY(-3px) scale(1.04);
+  border-color:#bfe6ff;
+  box-shadow:0 10px 28px #000c,0 0 28px #48aaff55;
+}
+.nav .ar:active{transform:scale(.94)}
+.nav .ar:disabled{opacity:.22;filter:grayscale(.5)}
+#pd{gap:9px}
+#pd i{width:6px;height:6px}
+#pd i.c{transform:scale(1.65)}
+
+/* Mobile: controles no rodapé, sem ficarem minúsculos no topo direito. */
+@media(max-width:600px){
+  .mob .nav,
+  .nav{
+    position:fixed;
+    top:auto!important;
+    left:50%!important;
+    right:auto!important;
+    bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
+    width:auto!important;
+    min-width:0;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(18px,6vw,30px);
+    padding:9px 12px!important;
+    border:1px solid #285779;
+    border-radius:22px;
+    background:linear-gradient(145deg,#071a29f5,#02070df7)!important;
+    box-shadow:0 10px 34px #000d,0 0 26px #48aaff20;
+    z-index:16;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+  }
+  .mob .nav .ar,
+  .nav .ar{
+    width:62px!important;
+    min-width:62px!important;
+    height:58px!important;
+    min-height:58px!important;
+    padding:0!important;
+    border-radius:17px!important;
+    font-size:27px!important;
+    border:1px solid #4b91bf!important;
+    background:linear-gradient(145deg,#103653,#04101b)!important;
+    box-shadow:0 5px 18px #0009,inset 0 1px 0 #dff7ff18;
+  }
+  .nav .ar:after{font-size:7px;letter-spacing:.12em;margin-top:1px}
+  .mob .nav #pd,.nav #pd{display:flex!important;gap:7px}
+  .mob .nav #pd i,.nav #pd i{width:5px;height:5px}
+  .mob .in{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))!important}
+  .mob .dock{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+  .mob #toast{bottom:calc(166px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:390px){
+  .mob .nav,.nav{gap:14px;padding:8px 10px!important}
+  .mob .nav .ar,.nav .ar{width:56px!important;min-width:56px!important;height:54px!important;min-height:54px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav .ar{transition:none}
+}
+
+
+/* ===== ULTRUM ULTIMATO · navegação superior central ===== */
+body .nav,
+body .mob .nav{
+  position:fixed!important;
+  top:calc(12px + env(safe-area-inset-top,0px))!important;
+  bottom:auto!important;
+  left:50%!important;
+  right:auto!important;
+  translate:-50% 0!important;
+  transform:none!important;
+  width:max-content!important;
+  max-width:calc(100vw - 24px)!important;
+  min-height:72px;
+  box-sizing:border-box;
+  display:flex!important;
+  flex-direction:row;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(12px,2.4vw,28px)!important;
+  padding:9px 16px!important;
+  border:1px solid #285779!important;
+  border-radius:23px!important;
+  background:linear-gradient(145deg,rgba(7,25,40,.96),rgba(2,8,15,.96))!important;
+  box-shadow:0 9px 32px #000b,0 0 25px #48aaff20,inset 0 1px 0 #dff7ff12!important;
+  z-index:30!important;
+  isolation:isolate;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+body .nav .ar,
+body .mob .nav .ar{
+  position:relative;
+  display:grid!important;
+  place-items:center;
+  flex:0 0 auto;
+  width:clamp(58px,5.2vw,72px)!important;
+  min-width:clamp(58px,5.2vw,72px)!important;
+  height:clamp(56px,4.8vw,66px)!important;
+  min-height:clamp(56px,4.8vw,66px)!important;
+  padding:0!important;
+  border:1px solid #5598c5!important;
+  border-radius:19px!important;
+  color:#d9f2ff!important;
+  background:linear-gradient(145deg,#124267,#061827 78%)!important;
+  font:700 clamp(25px,2.5vw,32px)/1 sans-serif!important;
+  box-shadow:0 5px 18px #0009,inset 0 1px 0 #e3f7ff20,0 0 18px #48aaff18!important;
+  animation:ultrumBookFloat 3.2s ease-in-out infinite,ultrumBookGlow 2.8s ease-in-out infinite alternate!important;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s,box-shadow .24s!important;
+}
+body .nav #pv,
+body .mob .nav #pv{animation-delay:0s,.2s!important}
+body .nav #nx,
+body .mob .nav #nx{animation-delay:.22s,.45s!important}
+body .nav .ar:after,
+body .mob .nav .ar:after{
+  display:block;
+  position:absolute;
+  left:50%;
+  bottom:5px;
+  transform:translateX(-50%);
+  margin:0;
+  color:#a9d8f4;
+  font:800 7px/1 sans-serif;
+  letter-spacing:.13em;
+  white-space:nowrap;
+}
+body .nav #pd,
+body .mob .nav #pd{
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(6px,1vw,10px);
+  min-width:18px;
+}
+body .nav #pd i,
+body .mob .nav #pd i{width:6px;height:6px}
+body .nav .ar:hover,
+body .mob .nav .ar:hover{
+  transform:translateY(-3px) scale(1.07)!important;
+  border-color:#d5f1ff!important;
+  box-shadow:0 9px 25px #000b,0 0 28px #48aaff77!important;
+}
+body .nav .ar:active,
+body .mob .nav .ar:active{transform:scale(.93)!important}
+body .nav .ar:disabled,
+body .mob .nav .ar:disabled{opacity:.28!important;filter:saturate(.5)}
+@keyframes ultrumBookFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -3px}
+}
+@keyframes ultrumBookGlow{
+  from{box-shadow:0 5px 18px #0009,inset 0 1px 0 #e3f7ff20,0 0 12px #48aaff16}
+  to{box-shadow:0 5px 18px #0009,inset 0 1px 0 #e3f7ff28,0 0 25px #48aaff55}
+}
+/* Reserva espaço real acima do conteúdo: a navegação não cobre títulos nem parágrafos. */
+body .in{padding-top:calc(116px + env(safe-area-inset-top,0px))!important}
+body .mob .in{
+  padding-top:calc(112px + env(safe-area-inset-top,0px))!important;
+  padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important;
+}
+body .mob .lanon .in{padding-top:calc(112px + env(safe-area-inset-top,0px))!important}
+@media(max-width:420px){
+  body .nav,body .mob .nav{
+    top:calc(8px + env(safe-area-inset-top,0px))!important;
+    min-height:62px;
+    gap:10px!important;
+    padding:6px 10px!important;
+    border-radius:19px!important;
+  }
+  body .nav .ar,body .mob .nav .ar{
+    width:58px!important;min-width:58px!important;
+    height:54px!important;min-height:54px!important;
+    border-radius:16px!important;font-size:26px!important;
+  }
+  body .nav #pd i,body .mob .nav #pd i{width:5px;height:5px}
+  body .mob .in{padding-top:calc(100px + env(safe-area-inset-top,0px))!important}
+  body .mob .lanon .in{padding-top:calc(100px + env(safe-area-inset-top,0px))!important}
+}
+@media(max-width:340px){
+  body .nav,body .mob .nav{gap:6px!important;padding:5px 7px!important}
+  body .nav .ar,body .mob .nav .ar{
+    width:52px!important;min-width:52px!important;
+    height:50px!important;min-height:50px!important;
+  }
+  body .nav #pd,body .mob .nav #pd{gap:4px}
+}
+/* Animação solicitada: mantém o movimento suave mesmo se o navegador sinalizar
+   prefers-reduced-motion. Os controles continuam funcionais e sem flashes. */
+@media(prefers-reduced-motion:reduce){
+  body .nav .ar,body .mob .nav .ar{
+    animation:ultrumBookFloat 3.2s ease-in-out infinite,ultrumBookGlow 2.8s ease-in-out infinite alternate!important;
+    transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease!important;
+  }
+}
+
+
+/* ===== ULTRUM · navegação vertical lateral minimalista ===== */
+body .nav, body .mob .nav{
+  position:fixed!important;
+  top:50%!important;
+  right:clamp(8px,1.5vw,22px)!important;
+  left:auto!important;
+  bottom:auto!important;
+  translate:0 -50%!important;
+  transform:none!important;
+  width:auto!important;
+  max-width:64px!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  padding:10px 7px!important;
+  border:1px solid rgba(89,151,190,.32)!important;
+  border-radius:20px!important;
+  background:linear-gradient(180deg,rgba(8,24,37,.82),rgba(3,10,17,.82))!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.32),inset 0 1px 0 rgba(210,238,255,.06)!important;
+  z-index:30!important;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+body .nav .ar, body .mob .nav .ar{
+  width:44px!important;
+  min-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  flex:0 0 44px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  border:1px solid rgba(103,171,213,.55)!important;
+  border-radius:14px!important;
+  color:#d4eaf7!important;
+  background:linear-gradient(145deg,rgba(20,57,81,.9),rgba(5,19,30,.96))!important;
+  font:500 23px/1 sans-serif!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.28),inset 0 1px 0 rgba(230,248,255,.1)!important;
+  animation:ultrumSideDrift 4.8s ease-in-out infinite!important;
+  transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease!important;
+}
+body .nav #pv, body .mob .nav #pv{animation-delay:0s!important}
+body .nav #nx, body .mob .nav #nx{animation-delay:.35s!important}
+body .nav .ar:after, body .mob .nav .ar:after{
+  display:block;
+  position:absolute;
+  left:50%;
+  bottom:4px;
+  transform:translateX(-50%);
+  margin:0;
+  color:rgba(190,221,241,.78);
+  font:700 6px/1 sans-serif;
+  letter-spacing:.09em;
+  white-space:nowrap;
+}
+body .nav #pd, body .mob .nav #pd{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  min-width:0!important;
+  padding:2px 0!important;
+}
+body .nav #pd i, body .mob .nav #pd i{
+  width:5px!important;height:5px!important;
+  border-radius:50%;
+  opacity:.6;
+}
+body .nav #pd i.c, body .mob .nav #pd i.c{
+  opacity:1;
+  transform:scale(1.35);
+}
+body .nav .ar:hover, body .mob .nav .ar:hover{
+  transform:translateX(-2px)!important;
+  border-color:rgba(169,218,248,.8)!important;
+  background:linear-gradient(145deg,rgba(28,75,105,.96),rgba(6,24,38,.98))!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.35),0 0 12px rgba(72,170,255,.16)!important;
+}
+body .nav .ar:active, body .mob .nav .ar:active{transform:scale(.94)!important}
+body .nav .ar:disabled, body .mob .nav .ar:disabled{opacity:.25!important}
+@keyframes ultrumSideDrift{
+  0%,100%{translate:0 0}
+  50%{translate:0 -1.5px}
+}
+/* Mantém o conteúdo afastado da barra lateral sem deslocar o layout inteiro. */
+body .in, body .mob .in{
+  padding-right:clamp(64px,8vw,88px)!important;
+}
+@media(max-width:600px){
+  body .nav, body .mob .nav{
+    right:6px!important;
+    max-width:54px!important;
+    gap:9px!important;
+    padding:8px 5px!important;
+    border-radius:17px!important;
+  }
+  body .nav .ar, body .mob .nav .ar{
+    width:39px!important;min-width:39px!important;
+    height:41px!important;min-height:41px!important;flex-basis:41px!important;
+    border-radius:12px!important;font-size:21px!important;
+  }
+  body .in, body .mob .in{
+    padding-right:60px!important;
+  }
+}
+@media(max-width:360px){
+  body .nav, body .mob .nav{right:4px!important;padding:6px 4px!important}
+  body .nav .ar, body .mob .nav .ar{
+    width:35px!important;min-width:35px!important;
+    height:38px!important;min-height:38px!important;flex-basis:38px!important;
+  }
+  body .in, body .mob .in{padding-right:52px!important}
+}
+/* O movimento sutil permanece ativo mesmo com redução de movimento configurada. */
+@media(prefers-reduced-motion:reduce){
+  body .nav .ar, body .mob .nav .ar{
+    animation:ultrumSideDrift 4.8s ease-in-out infinite!important;
+    transition:transform .25s ease,border-color .25s ease,background .25s ease!important;
+  }
+}
+
+
+/* ===== ULTRUM · navegação vertical fixada no topo e adaptável ===== */
+body .nav, body .mob .nav{
+  top:max(8px,env(safe-area-inset-top,0px))!important;
+  bottom:auto!important;
+  right:clamp(5px,1vw,14px)!important;
+  left:auto!important;
+  translate:0 0!important;
+  transform:none!important;
+  max-height:calc(100vh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;
+  max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+}
+body .nav::-webkit-scrollbar, body .mob .nav::-webkit-scrollbar{display:none}
+body .nav .ar, body .mob .nav .ar{
+  width:clamp(34px,4.2vh,44px)!important;
+  min-width:clamp(34px,4.2vh,44px)!important;
+  height:clamp(36px,4.4vh,44px)!important;
+  min-height:clamp(36px,4.4vh,44px)!important;
+  flex-basis:clamp(36px,4.4vh,44px)!important;
+}
+body .nav, body .mob .nav{
+  gap:clamp(5px,1.1vh,12px)!important;
+  padding:clamp(5px,1vh,10px) 6px!important;
+}
+body .nav #pd, body .mob .nav #pd{
+  gap:clamp(3px,.75vh,7px)!important;
+}
+body .nav #pd i, body .mob .nav #pd i{
+  width:clamp(3px,.55vh,5px)!important;
+  height:clamp(3px,.55vh,5px)!important;
+}
+@media(max-height:560px){
+  body .nav, body .mob .nav{gap:4px!important;padding:5px 4px!important}
+  body .nav .ar, body .mob .nav .ar{
+    width:32px!important;min-width:32px!important;
+    height:34px!important;min-height:34px!important;flex-basis:34px!important;
+    border-radius:10px!important;
+  }
+  body .nav #pd, body .mob .nav #pd{gap:3px!important}
+  body .nav #pd i, body .mob .nav #pd i{width:3px!important;height:3px!important}
+}
+@media(max-width:600px){
+  body .nav, body .mob .nav{
+    top:max(6px,env(safe-area-inset-top,0px))!important;
+    right:5px!important;
+    max-height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;
+  }
+}
+
+
+/* ===== CORREÇÃO DEFINITIVA · camada FX do medidor ===== */
+/* #fx é o segmento dinâmico do medidor, não um painel decorativo.
+   Neutraliza o estilo global .ls (loader) que criava o retângulo listrado. */
+#st .bar #fx,
+#st .fs .bar #fx{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+  max-width:50%!important;
+  height:100%!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  transform:none!important;
+  letter-spacing:normal!important;
+  line-height:normal!important;
+  animation:none!important;
+  pointer-events:none!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+/* Não deixa regras globais de canvas/loader posicionarem a camada fora do medidor. */
+#st .bar{position:relative!important;isolation:isolate;overflow:hidden!important}
+#st .bar #fc,#st .bar #fd{position:relative!important;inset:auto!important;display:block;flex:0 0 auto;min-width:0;height:100%}
+
+
+/* ===== ULTRUM · biblioteca mobile organizada ===== */
+/* A biblioteca ganha uma grade editorial de volumes compactos.
+   Limita a largura das capas mesmo quando o modo mobile é aberto
+   numa janela grande, e reserva área para navegação e ferramentas. */
+html.mob #lib{
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  padding:0!important;
+}
+html.mob #lib .lw{
+  width:calc(100% - 92px)!important;
+  max-width:900px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding:clamp(28px,5vh,48px) 0 calc(132px + env(safe-area-inset-bottom,0px))!important;
+  text-align:center;
+}
+html.mob #lib .gt{
+  font-size:9px!important;
+  letter-spacing:.22em!important;
+  line-height:1.6!important;
+  margin-bottom:8px!important;
+}
+html.mob #lib .gh{
+  font-size:clamp(24px,5vw,34px)!important;
+  line-height:1.12!important;
+  margin-bottom:8px!important;
+}
+html.mob #lib .lw>p{
+  font-size:clamp(13px,2.2vw,15px)!important;
+  line-height:1.5!important;
+  margin:0 auto!important;
+  max-width:34em;
+}
+html.mob #lib .shelf{
+  width:100%!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,180px))!important;
+  justify-content:center!important;
+  align-items:start!important;
+  gap:clamp(18px,3vw,28px) clamp(12px,3vw,24px)!important;
+  margin:clamp(22px,4vh,32px) auto 0!important;
+}
+html.mob #lib .vol{
+  width:100%!important;
+  min-width:0!important;
+  max-width:180px!important;
+  margin:0 auto!important;
+  opacity:1;
+}
+html.mob #lib .cov{
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:.70!important;
+  min-height:0!important;
+  max-height:258px!important;
+  padding:clamp(9px,2vw,14px)!important;
+  gap:clamp(5px,1.4vw,9px)!important;
+  border-radius:7px!important;
+  box-shadow:inset 4px 0 0 #07111b,0 8px 22px #000b,0 0 22px #48aaff16!important;
+}
+html.mob #lib .cov b{
+  font-size:clamp(12px,2.5vw,17px)!important;
+  line-height:1.25!important;
+  letter-spacing:.12em!important;
+  overflow-wrap:anywhere;
+}
+html.mob #lib .cov small{
+  font-size:clamp(6px,1.35vw,8px)!important;
+  line-height:1.55!important;
+  letter-spacing:.16em!important;
+}
+html.mob #lib .vt{
+  margin:9px 0 4px!important;
+  font-size:clamp(11px,2vw,14px)!important;
+  line-height:1.35!important;
+}
+html.mob #lib .vs{
+  font-size:clamp(7px,1.3vw,9px)!important;
+  line-height:1.45!important;
+  letter-spacing:.13em!important;
+  overflow-wrap:anywhere;
+}
+html.mob #lib #bn{
+  max-width:540px;
+  margin:28px auto 0!important;
+}
+html.mob #lib #bn p{
+  font-size:clamp(12px,2vw,14px)!important;
+  line-height:1.55!important;
+}
+/* Em celulares estreitos, a grade continua em duas colunas sem esmagar
+   as capas; em telas muito estreitas passa para uma coluna compacta. */
+@media(max-width:370px){
+  html.mob #lib .lw{width:calc(100% - 78px)!important}
+  html.mob #lib .shelf{gap:16px 10px!important}
+  html.mob #lib .cov{padding:8px!important}
+}
+@media(max-width:300px){
+  html.mob #lib .shelf{grid-template-columns:minmax(0,180px)!important}
+}
+/* Em mobile deitado, limita altura visual e preserva área rolável. */
+@media(max-height:520px) and (orientation:landscape){
+  html.mob #lib .lw{padding-top:18px!important;padding-bottom:110px!important}
+  html.mob #lib .shelf{margin-top:16px!important;gap:14px!important}
+  html.mob #lib .cov{max-height:190px!important}
+}
+/* Ferramentas flutuantes e navegação não invadem a estante. */
+html.mob #lib .dock{z-index:35}
+html.mob #lib .nav{z-index:34}
+
+
+/* ===== ULTRUM · modos independentes: PC ≠ MOBILE ===== */
+/* PC: mantém a navegação própria de desktop, horizontal no rodapé.
+   Nenhum estilo do painel vertical mobile deve vazar para esta classe. */
+html.pc body .nav{
+  position:fixed!important;
+  top:auto!important;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+  left:50%!important;
+  right:auto!important;
+  translate:-50% 0!important;
+  transform:none!important;
+  width:auto!important;
+  max-width:calc(100vw - 36px)!important;
+  max-height:none!important;
+  overflow:visible!important;
+  flex-direction:row!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:clamp(12px,2vw,24px)!important;
+  padding:12px 18px!important;
+  border:1px solid rgba(89,151,190,.28)!important;
+  border-radius:18px!important;
+  background:linear-gradient(180deg,rgba(8,24,37,.88),rgba(3,10,17,.92))!important;
+  box-shadow:0 7px 24px rgba(0,0,0,.32)!important;
+}
+html.pc body .nav .ar{
+  width:64px!important;min-width:64px!important;
+  height:48px!important;min-height:48px!important;flex-basis:48px!important;
+  border-radius:14px!important;
+  font-size:22px!important;
+}
+html.pc body .nav #pd{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+}
+html.pc body .nav #pd i{width:5px!important;height:5px!important}
+html.pc body .in{padding-right:22px!important}
+
+/* MOBILE: barra lateral vertical no topo direito, sem afetar PC. */
+html.mob body .nav{
+  position:fixed!important;
+  top:max(7px,env(safe-area-inset-top,0px))!important;
+  bottom:auto!important;
+  left:auto!important;
+  right:clamp(5px,1vw,12px)!important;
+  translate:0 0!important;
+  transform:none!important;
+  width:auto!important;
+  max-width:54px!important;
+  max-height:calc(100dvh - 14px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:clamp(5px,1vh,10px)!important;
+  padding:7px 5px!important;
+  border:1px solid rgba(89,151,190,.32)!important;
+  border-radius:17px!important;
+  background:linear-gradient(180deg,rgba(8,24,37,.86),rgba(3,10,17,.88))!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.32)!important;
+  z-index:30!important;
+  scrollbar-width:none;
+}
+html.mob body .nav .ar{
+  width:clamp(34px,4.2vh,42px)!important;
+  min-width:clamp(34px,4.2vh,42px)!important;
+  height:clamp(36px,4.4vh,42px)!important;
+  min-height:clamp(36px,4.4vh,42px)!important;
+  flex:0 0 clamp(36px,4.4vh,42px)!important;
+  border-radius:12px!important;
+  font-size:21px!important;
+}
+html.mob body .nav #pd{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  gap:clamp(3px,.75vh,7px)!important;
+}
+html.mob body .nav #pd i{
+  width:clamp(3px,.55vh,5px)!important;
+  height:clamp(3px,.55vh,5px)!important;
+}
+html.mob body .in{padding-right:62px!important}
+@media(max-height:560px){
+  html.mob body .nav{gap:4px!important;padding:5px 4px!important}
+  html.mob body .nav .ar{
+    width:32px!important;min-width:32px!important;
+    height:34px!important;min-height:34px!important;flex-basis:34px!important;
+  }
+}
+@media(max-width:360px){
+  html.mob body .nav{right:4px!important;max-width:48px!important}
+  html.mob body .in{padding-right:55px!important}
+}
+/* A biblioteca compacta é exclusiva do modo mobile; no PC preserva-se
+   integralmente a estante e a paginação desktop originais. */
+/* Sem regras de biblioteca para html.pc: o layout desktop original permanece intacto. */
+
+
+
+/* ===== ULTRUM · acabamento translúcido e setas mobile nos cantos ===== */
+html.pc body .nav{
+  background:rgba(3,12,21,.38)!important;
+  border-color:rgba(137,202,240,.22)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.16),inset 0 1px 0 rgba(220,245,255,.08)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(135%)!important;
+  backdrop-filter:blur(18px) saturate(135%)!important;
+}
+html.mob body .nav{
+  position:fixed!important;
+  inset:0 0 auto 0!important;
+  width:100%!important;
+  max-width:none!important;
+  height:calc(62px + env(safe-area-inset-top,0px))!important;
+  max-height:none!important;
+  overflow:visible!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:flex-start!important;
+  justify-content:space-between!important;
+  gap:0!important;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 9px 0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  pointer-events:none!important;
+  z-index:40!important;
+}
+html.mob body .nav .ar{
+  pointer-events:auto!important;
+  position:relative!important;
+  width:46px!important;min-width:46px!important;
+  height:46px!important;min-height:46px!important;flex:0 0 46px!important;
+  border:0!important;border-radius:50%!important;
+  padding:0!important;
+  color:#e8f7ff!important;
+  background:transparent!important;
+  font:400 38px/1 Arial,sans-serif!important;
+  text-shadow:0 0 5px #fff,0 0 13px #70caff,0 0 26px #269fff,0 0 40px #1689ed!important;
+  box-shadow:none!important;
+  animation:ultrumArrowPulse 2.1s ease-in-out infinite!important;
+  transition:transform .22s ease,opacity .22s ease!important;
+}
+html.mob body .nav #pv{margin-right:auto!important}
+html.mob body .nav #nx{margin-left:auto!important}
+html.mob body .nav .ar:after{display:none!important;content:none!important}
+html.mob body .nav .ar:hover{background:transparent!important;transform:scale(1.12)!important;box-shadow:none!important}
+html.mob body .nav .ar:active{transform:scale(.88)!important}
+html.mob body .nav .ar:disabled{opacity:.18!important;filter:none!important;text-shadow:0 0 5px #8ab6d0!important}
+html.mob body .nav #pd{display:none!important}
+html.mob body .in,html.mob body .mob .in{
+  width:100%!important;
+  max-width:680px!important;
+  padding-left:22px!important;padding-right:22px!important;
+  padding-top:calc(104px + env(safe-area-inset-top,0px))!important;
+}
+html.mob body .lanon .in{padding-left:44px!important;padding-right:20px!important}
+@keyframes ultrumArrowPulse{
+  0%,100%{opacity:.82;filter:brightness(1);transform:scale(1);}
+  50%{opacity:1;filter:brightness(1.65);transform:scale(1.09);}
+}
+#ultrum-nav-hint{
+  position:fixed;z-index:41;top:calc(57px + env(safe-area-inset-top,0px));left:50%;
+  width:min(330px,calc(100vw - 112px));transform:translate(-50%,-7px);
+  padding:9px 12px;border:1px solid rgba(143,208,255,.34);border-radius:13px;
+  color:#e6f6ff;background:rgba(3,13,23,.56);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 5px 22px rgba(0,0,0,.2),0 0 18px rgba(72,170,255,.12);
+  font:11px/1.45 Arial,sans-serif;text-align:center;letter-spacing:.025em;
+  opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;
+}
+#ultrum-nav-hint.show{opacity:1;transform:translate(-50%,0)}
+#ultrum-nav-hint strong{color:#fff;text-shadow:0 0 9px #48aaff}
+@media(max-width:360px){
+ html.mob body .nav{padding-left:5px!important;padding-right:5px!important}
+ html.mob body .nav .ar{width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;flex-basis:42px!important;font-size:35px!important}
+ html.mob body .in{padding-left:17px!important;padding-right:17px!important}
+ #ultrum-nav-hint{width:min(290px,calc(100vw - 96px));font-size:10px}
+}
+/* O pedido do leitor prevalece sobre a preferência de redução do navegador:
+   somente as setas recebem um pulso discreto; transições funcionais continuam estáveis. */
+@media(prefers-reduced-motion:reduce){
+ html.mob body .nav .ar{animation:ultrumArrowPulse 2.1s ease-in-out infinite!important;transition:transform .22s ease,opacity .22s ease!important}
+ #ultrum-nav-hint{transition:opacity .25s ease,transform .25s ease!important}
+}
+
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ilan" viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v10a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L8 7zM8 7h8M12 13v2"/><path d="M4.500 2.500l1 1M19.500 2.500l-1 1M3.500 7h1.500M19 7h1.500"/></symbol><symbol id="imk" viewBox="0 0 24 24"><path d="M14.500 3.500l6 6-8.500 8.500H8l-2-2v-4zM6 16l-3 3v1.500h4.500L9 19M12 6l6 6"/></symbol></svg>
 <canvas id="bg"></canvas>
 <div class="scr" id="dv"><div class="dvi"><h2>Qual seu tipo de dispositivo?</h2><div class="dvw">Importante: escolha certo. Isso é crucial para o funcionamento da lanterna, do marcador e do layout. Cada opção carrega uma versão própria, adaptada para a sua tela.</div><div class="dbs"><button class="dvb" id="dvm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>MOBILE<small style="font:11px sans-serif;letter-spacing:.1em;color:#8cc8f0">CELULAR · TELA VERTICAL</small></button><button class="dvb" id="dvp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M8 20h8M12 16v4"/></svg>PC<small style="font:11px sans-serif;letter-spacing:.1em;color:#8cc8f0">COMPUTADOR</small></button></div></div></div>
-<div class="scr" id="ld"><div style="position:relative;z-index:1"><div id="ob0"><i class="nu"></i><b class="rg" style="--t:0deg;--d:1.5s"><span class="ox"><span class="oy"><em></em></span></span></b><b class="rg" style="--t:60deg;--d:2s"><span class="ox"><span class="oy"><em></em></span></span></b><b class="rg" style="--t:-60deg;--d:1.15s"><span class="ox"><span class="oy"><em></em></span></span></b></div><div class="lm" id="lm"><i style="--i:0">U</i><i style="--i:1">L</i><i style="--i:2">T</i><i style="--i:3">R</i><i style="--i:4">U</i><i style="--i:5">M</i></div><div class="ls">ACERVO DE CONHECIMENTO</div><div class="dw"><div class="bloom" id="bm"></div><div class="dots" id="dd"></div></div><div class="lt">CARREGAMENTO...</div><div id="pc">0%</div><div id="ph"></div></div></div>
+<div class="scr" id="ld"><div style="position:relative;z-index:1"><div id="ob0"><i class="nu"></i><b class="rg" style="--t:0deg;--d:1.5s"><span class="ox"><span class="oy"><em></em></span></span></b><b class="rg" style="--t:60deg;--d:2s"><span class="ox"><span class="oy"><em></em></span></span></b><b class="rg" style="--t:-60deg;--d:1.15s"><span class="ox"><span class="oy"><em></em></span></span></b></div><div class="lm" id="lm"><i style="--i:0">U</i><i style="--i:1">L</i><i style="--i:2">T</i><i style="--i:3">R</i><i style="--i:4">U</i><i style="--i:5">M</i></div><div class="ls">ACERVO DE CONHECIMENTO</div><div class="dw"><div class="bloom" id="bm"></div><div class="dots" id="dd"></div><div class="power-track" aria-label="Carga de energia"><div class="power-fill" id="powerFill"></div><i class="power-core"></i></div></div><div class="lt">CARREGAMENTO...</div><div id="pc">0%</div><div id="ph"></div></div></div>
 <div class="scr off" id="oi"><div><div class="face"><i class="halo"></i><i class="halo"></i><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring0" cx="60" cy="60" r="54" stroke-width="2" pathLength="1"/><ellipse class="eye" cx="42" cy="48" rx="5" ry="8"/><ellipse class="eye" cx="78" cy="48" rx="5" ry="8"/><path class="smile" d="M34 72 Q60 100 86 72" stroke-width="5" pathLength="1"/></svg><span class="spk" style="left:-34px;top:8px">✦</span><span class="spk" style="right:-30px;top:30px;animation-delay:.9s">✦</span><span class="spk" style="right:4px;bottom:-16px;animation-delay:1.7s">✦</span></div><div class="hi">OI, QUE BOM TER VOCÊ AQUI</div><h2>Que você tenha a melhor experiência.</h2><p>Respire fundo, fique à vontade e aproveite cada página.</p><button class="btn" id="oib">VAMOS LÁ</button></div></div>
 <div class="scr off" id="rt"><div class="rti"><div class="hi" style="animation-delay:.1s">ULTRUM · DE VOLTA</div><h2 style="animation-delay:.3s"></h2><p style="animation-delay:.5s">Continue de onde parou ou comece uma nova sessão.</p><div class="pl" style="animation-delay:.7s"></div><button class="btn" id="ns" style="animation-delay:.9s">NOVA SESSÃO</button></div></div>
 <div class="scr off" id="cv"><div class="cvi"><div class="sm" style="margin:0 0 20px">ULTRUM CORPORATION</div><div class="wm">ULTRUM</div><div class="sm">ACERVO DE CONHECIMENTO</div><div class="ln" style="margin:30px auto"></div><input class="ni" id="ni" maxlength="40" placeholder="Seu nome" autocomplete="off" spellcheck="false" autocapitalize="words" aria-describedby="fb" style="animation-delay:1s"><div class="fb" id="fb" role="status" style="animation-delay:1.1s"></div><div class="rules" style="animation-delay:1.15s">COMO VOCÊ SE CHAMA?</div><button class="btn" id="en">ENTRAR</button></div></div>
@@ -531,8 +1327,8 @@ button,.btn,.chip,.tool,.ar,.pf2,.vol,.orbs i{touch-action:manipulation}
 <div id="knob" aria-label="Círculo da lanterna"></div><div id="tip" role="status"></div>
 <div class="dock"><button class="tool" id="toolMenu" aria-label="Abrir ferramentas" aria-expanded="false"><span class="menuGlyph">···</span></button><button class="tool" id="tAa" aria-label="Tamanho do texto">Aa</button><button class="tool" id="tMk" aria-label="Marcador" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#imk"/></svg></button><button class="tool" id="tLan" aria-label="Lanterna de leitura" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#ilan"/></svg></button><div class="pal"><button data-c="azul" class="a" style="--c:#48aaff" aria-label="Azul"></button><button data-c="roxo" style="--c:#9a63ff" aria-label="Roxo"></button><button data-c="ouro" style="--c:#e8b64c" aria-label="Dourado"></button><button id="mclr">LIMPAR</button></div></div>
 <div id="toast" role="status"></div>
-<div id="intro"><div id="spot"></div><div class="ib"><h4>Conheça a lanterna</h4><p>Ela ilumina uma linha por vez, aumenta o texto e desfoca o resto.</p><p>1. Ligue a lanterna aqui embaixo.<br>2. <span class="clk">Clique</span> no círculo.<br>3. Arraste para a próxima linha, mesmo com o dedo fora do texto. Soltou, ela fica.</p><div class="row"><button class="btn" id="ino">DEPOIS</button><button class="btn" id="igo">EXPERIMENTAR</button></div><div class="arw">↓</div></div></div>
-<div class="nav"><button class="ar" id="pv">←</button><div id="pd"></div><button class="ar" id="nx">→</button></div></div>
+<div id="intro"><div id="spot"></div><div class="ib"><h4>Conheça a lanterna</h4><p>Ela ilumina uma linha por vez, aumenta o texto e desfoca o resto.</p><p>1. Ligue a lanterna aqui embaixo.<br>2. <span class="clk">Clique</span> no círculo.<br>3. Arraste para a próxima linha, mesmo com o dedo fora do texto. Soltou, ela fica.</p><p class="page-hint"><b>PARA VIRAR AS PÁGINAS:</b> use as setas no rodapé. A seta <strong>→</strong> avança e a <strong>←</strong> volta.</p><div class="row"><button class="btn" id="ino">DEPOIS</button><button class="btn" id="igo">EXPERIMENTAR</button></div><div class="arw">↓</div></div></div>
+<div class="nav"><button class="ar" id="pv" aria-label="Voltar página" title="Voltar página" type="button">←</button><div id="pd"></div><button class="ar" id="nx" aria-label="Avançar para a próxima página" title="Avançar para a próxima página" type="button">→</button></div></div>
 <button id="dbgb">DBG</button><div id="dbg"></div>
 <script>
 const DL=[];let ER=0;function log(m){DL.push(new Date().toISOString().slice(11,19)+' '+m);const d=document.getElementById('dbg');if(d){d.textContent=DL.slice(-80).join('\n');d.scrollTop=1e9}}
@@ -563,11 +1359,11 @@ const FX={boom(){const o=$('#ob0');o&&o.classList.add('bm')}};
 if(matchMedia('(pointer:coarse)').matches)document.querySelectorAll('.clk').forEach(e=>e.textContent='Toque');
 /* loader */
 const PH=['Respire. Você está no lugar certo.','Cada página é um passo para o seu domínio.','Sua energia merece ser compreendida.','Calma e foco: o conhecimento está chegando.','Você é capaz de crescer sem limites.','Que a sua mente fique centrada.'];const R=innerWidth<520?12:innerWidth<860?15:18,N=innerWidth<520?22:innerWidth<860?24:34,dd=$('#dd');dd.innerHTML=Array.from({length:N},(_,i)=>`<i style="--s:${(3+i*R/(N-1)).toFixed(1)}px"></i>`).join('');
-window.startLoader=()=>{ULTRUM_AUDIO?.play?.('load');const d=[...dd.children],lt=$('.lt'),pc=$('#pc'),bm=$('#bm'),lm=$('#lm'),ph=$('#ph'),LT=[...lm.children],T0=performance.now(),DUR=5200,ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;let fin=0;
+window.startLoader=()=>{ULTRUM_AUDIO?.play?.('load');const d=[...dd.children],lt=$('.lt'),pc=$('#pc'),bm=$('#bm'),lm=$('#lm'),ph=$('#ph'),powerFill=$('#powerFill'),LT=[...lm.children],T0=performance.now(),DUR=6200,ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;let fin=0;
 const set=(e,l,w,sc)=>{e.style.setProperty('--l',l.toFixed(3));e.style.setProperty('--w',w.toFixed(3));e.style.setProperty('--sc',sc.toFixed(3))};
-const end=async()=>{fin=1;LT.forEach(e=>e.style.setProperty('--b',1));FX.boom();d.forEach(e=>set(e,1,1,1.4));pc.textContent='100%';await sleep(600);log('loader concluído (animado por JS)');$('#ld').classList.add('off');hello();setTimeout(()=>log('animações CSS iniciadas: '+AN),1500)};
+const end=async()=>{fin=1;LT.forEach(e=>e.style.setProperty('--b',1));FX.boom();d.forEach(e=>set(e,1,1,1.7));if(powerFill){powerFill.style.width='100%';powerFill.nextElementSibling.style.left='100%';powerFill.parentElement.classList.add('charged')}pc.textContent='100%';lt.textContent='NÚCLEO ENERGIZADO';await sleep(950);log('loader concluído (animado por JS)');$('#ld').classList.add('off');hello();setTimeout(()=>log('animações CSS iniciadas: '+AN),1500)};
 (function fr(now){if(fin)return;const t=(now-T0)/1000,p=Math.min(1,Math.max(0,(now-T0)/DUR)),q=ez(p)*N;
-d.forEach((e,i)=>{const w=.5+.5*Math.sin(t*4.2-i*.5),l=Math.max(0,Math.min(1,q-i));l>0?set(e,Math.max(l,.25),w,1.08+.3*w*l):set(e,w*.16,0,1)});
+d.forEach((e,i)=>{const w=.5+.5*Math.sin(t*4.2-i*.5),l=Math.max(0,Math.min(1,q-i));l>0?set(e,Math.max(l,.25),w,1.08+.3*w*l):set(e,w*.16,0,1)});if(powerFill){const charge=Math.min(100,p*100);powerFill.style.width=charge+'%';powerFill.style.setProperty('--pulse',(.45+.55*Math.sin(t*5.2))*Math.max(.15,p));powerFill.nextElementSibling.style.left=charge+'%'}
 lt.style.opacity=(.6+.4*Math.sin(t*3)).toFixed(2);pc.textContent=Math.round(p*100)+'%';const fe=d[Math.min(N-1,Math.max(0,Math.floor(q)))];bm.style.left=(fe.offsetLeft+fe.offsetWidth/2)+'px';bm.style.opacity=(.55+.45*Math.sin(t*5)).toFixed(2);lm.style.opacity=Math.min(1,t/1.2).toFixed(2);LT.forEach((e,i)=>e.style.setProperty('--b',Math.max(0,1-Math.abs((t*1.6)%8-1-i)/1.3).toFixed(2)));const k=Math.floor(t/1.5)%PH.length,f2=t%1.5;if(ph.dataset.k!=k){ph.dataset.k=k;ph.textContent=PH[k];ULTRUM_AUDIO?.play?.('loadstep')}ph.style.opacity=Math.min(1,f2*3,(1.5-f2)*3).toFixed(2);
 p<1?requestAnimationFrame(fr):end()})(performance.now())}
 
@@ -963,13 +1759,13 @@ function nearest(y){const pg=pgNow(),cy=y+pg.scrollTop-pg.getBoundingClientRect(
 /* --- lente --- */
 function fill(u){lens.textContent='';if(u.block)return;const r=document.createRange();r.setStart(u.sn,u.so);r.setEnd(u.en,u.eo);
  let f=r.cloneContents(),n=r.commonAncestorContainer;if(n.nodeType==3)n=n.parentNode;
- while(n&&n!==u.el){const w=n.cloneNode(false);w.removeAttribute('id');w.appendChild(f);f=w;n=n.parentNode}
+ while(n&&n!==u.el){const w=n.cloneNode(false);w.removeAttribute('id');w.removeAttribute('class');w.removeAttribute('style');w.appendChild(f);f=w;n=n.parentNode}
  const d=document.createElement('div'),cs=getComputedStyle(u.el);
  for(const k of ['fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','color','textTransform','textShadow','lineHeight'])d.style[k]=cs[k];
  d.appendChild(f);lens.appendChild(d)}
 function focus(u){if(!u)return;const ch=!same(u,L.unit);L.unit=u;if(!ch)return;fill(u);
  const el=u.block?frame:lens;el.animate([{opacity:.25,filter:'brightness(1.8)'},{opacity:1,filter:'brightness(1)'}],{duration:340,easing:'ease-out'});
- if(!L.seen&&L.step==1){L.moves=(L.moves||0)+1;if(L.moves>1){L.step=2;L.seen=1;showTip('Isso! Solte e a linha continua acesa. Para desligar, toque na lanterna.',4800)}}}
+ if(!L.seen&&L.step==1){L.moves=(L.moves||0)+1;if(L.moves>1){L.step=2;L.seen=1;showTip('Isso! Solte e a linha continua acesa. Para desligar, toque na lanterna.',4800);collapseTools()}}}
 function showTip(t,ms){tip.textContent=t;tip.classList.add('s');clearTimeout(showTip.t);if(ms)showTip.t=setTimeout(()=>tip.classList.remove('s'),ms)}
 function activate(y){L.wait=0;L.act=1;knob.classList.remove('w');L.cur=null;build();L.unit=null;focus(nearest(y));
  if(!L.seen){L.step=1;L.moves=0;showTip('Agora arraste para a próxima linha ↓ O limite é a última linha.')}else tip.classList.remove('s')}
@@ -1002,7 +1798,7 @@ function setLan(v){if(v&&busy)return;L.on=v?1:0;rd.classList.toggle('lanon',!!v)
  const st=pg.scrollTop,col=pg.firstElementChild.getBoundingClientRect(),mid=col.left+col.width/2;
  let x=q.left+q.width/2,s=1,h,w;
  if(L.unit.block){h=q.height+16;w=Math.min(W-40,q.width+14)}
- else{const lw=lens.offsetWidth,lh=lens.offsetHeight;s=clamp((W-46)/lw,MOBF()?.6:1,1.32);w=lw*s;h=Math.max(lh*s,q.height+10);x=mid+(x-mid)*s;x=W-40>w?clamp(x,38+w/2,W-6-w/2):W/2+16}
+ else{const lw=lens.offsetWidth,lh=lens.offsetHeight;s=clamp((W-64)/lw,.58,1.18);w=lw*s;h=Math.max(lh*s,q.height+10);x=mid+(x-mid)*s;x=W-40>w?clamp(x,28+w/2,W-28-w/2):W/2}
  const t={x,y:q.top+q.height/2+st,h,w,s},c=L.cur||(L.cur={...t}),k=1-Math.exp(-dt*17);
  for(const p in t)c[p]+=(t[p]-c[p])*k;
  const y=c.y-st,top=y-c.h/2,bot=y+c.h/2,vh=H*1.1;
@@ -1074,21 +1870,27 @@ $('#tAa').onclick=()=>{fs=(fs+1)%3;st.style.setProperty('--fs',SIZES[fs][0]);say
 $('#tMk').onclick=()=>{if(L.on)setLan(0);setMark(!mon)};
 $('#tLan').onclick=()=>{intro.classList.remove('s');setLan(!L.on)};
 
+/* --- menu de ferramentas --- */
+const toolDock=$('.dock'),toolMenu=$('#toolMenu');
+function expandTools(){toolDock.classList.add('expanded');toolMenu.setAttribute('aria-expanded','true');toolMenu.setAttribute('aria-label','Recolher ferramentas')}
+function collapseTools(){toolDock.classList.remove('expanded');toolMenu.setAttribute('aria-expanded','false');toolMenu.setAttribute('aria-label','Abrir ferramentas')}
+toolMenu.addEventListener('click',()=>toolDock.classList.contains('expanded')?collapseTools():expandTools());
+
 /* --- apresentação na primeira entrada --- */
 let shown=0;
 function showIntro(){if(shown||L.on||!rd.classList.contains('on'))return;shown=1;const q=$('#tLan').getBoundingClientRect(),sp=$('#spot');
  sp.style.cssText=`left:${q.left-7}px;top:${q.top-7}px;width:${q.width+14}px;height:${q.height+14}px`;
- intro.querySelector('.ib').style.bottom=(innerHeight-q.top+48)+'px';intro.classList.add('s');if(MOBF()){const ib=intro.querySelector('.ib'),ar=ib.querySelector('.arw');ar.style.right='auto';ar.style.left=(q.left+q.width/2-ib.getBoundingClientRect().left-8)+'px'}}
-$('#igo').onclick=()=>{intro.classList.remove('s');setLan(1)};
-$('#ino').onclick=()=>{intro.classList.remove('s');say('Quando quiser, é só tocar na lanterna.',2600)};
+ intro.querySelector('.ib').style.bottom=(innerHeight-q.top+48)+'px';intro.classList.add('s');document.querySelector('.nav').classList.add('nav-guide');if(MOBF()){const ib=intro.querySelector('.ib'),ar=ib.querySelector('.arw');ar.style.right='auto';ar.style.left=(q.left+q.width/2-ib.getBoundingClientRect().left-8)+'px'}}
+$('#igo').onclick=()=>{intro.classList.remove('s');document.querySelector('.nav').classList.remove('nav-guide');setLan(1)};
+$('#ino').onclick=()=>{intro.classList.remove('s');document.querySelector('.nav').classList.remove('nav-guide');collapseTools();say('Quando quiser, é só tocar na lanterna.',2600)};
 $('#spot').onclick=()=>$('#igo').click();
 addEventListener('resize',()=>{if(intro.classList.contains('s')){shown=0;intro.classList.remove('s');showIntro()}});
 
 /* --- página, progresso e saída --- */
 let lp=-1,lo=0;setInterval(()=>{const on=rd.classList.contains('on');$('#prog').style.width=on?((cur+1)/P.length*100)+'%':'0';if(!on)return;if(cur!=lp){lp=cur;setTimeout(marks,100)}},200);
 st.addEventListener('animationend',e=>{if(e.animationName=='rise')marks()});
-$('#v1b').addEventListener('click',()=>{lp=-1;setTimeout(showIntro,2300)});
-$('#bk').addEventListener('click',()=>{intro.classList.remove('s');if(L.on)setLan(0);setMark(0);toast.classList.remove('s')});
+$('#v1b').addEventListener('click',()=>{lp=-1;expandTools();setTimeout(showIntro,2300)});
+$('#bk').addEventListener('click',()=>{intro.classList.remove('s');document.querySelector('.nav').classList.remove('nav-guide');if(L.on)setLan(0);setMark(0);toast.classList.remove('s')});
 /* treino: o lado ruim se transforma */
 document.querySelectorAll('.tr').forEach(b=>b.onclick=()=>{const c=b.closest('.cd'),v=c.classList.toggle('trained');b.textContent=v?'VOLTAR: SEM CONTROLE':'VER COM TREINO';L.cur=null;setTimeout(()=>{marks();if(L.on&&L.act){build();L.unit=null;focus(L.units.find(u=>u.el===b))}},50)});
 }
@@ -1193,12 +1995,7 @@ document.addEventListener('input',e=>{if(e.target.matches('input[type=range],.sl
 (()=>{
  const $q=(s,r=document)=>r.querySelector(s);
  const dock=$q('.dock'),menu=$q('#toolMenu');
- menu?.addEventListener('click',()=>{
-  const opened=dock.classList.toggle('expanded');
-  menu.setAttribute('aria-expanded',String(opened));
-  menu.setAttribute('aria-label',opened?'Recolher ferramentas':'Abrir ferramentas');
- });
- if(document.documentElement.classList.contains('mob'))dock?.classList.remove('expanded');
+
  document.querySelectorAll('.vol.lk').forEach(card=>card.addEventListener('click',openUnavailable));
  function openUnavailable(){
   if($q('#unavailable'))return;
@@ -1215,4 +2012,26 @@ document.addEventListener('input',e=>{if(e.target.matches('input[type=range],.sl
   requestAnimationFrame(()=>layer.classList.add('show'));
  }
 })();
+
+/* ===== Aviso inicial da navegação mobile: não interfere nas instruções existentes ===== */
+(()=>{
+ const nav=document.querySelector('.nav');
+ if(!nav)return;
+ const hint=document.createElement('div');hint.id='ultrum-nav-hint';
+ hint.setAttribute('role','status');hint.setAttribute('aria-live','polite');
+ hint.innerHTML='<strong>← Voltar</strong> &nbsp;·&nbsp; <strong>Avançar →</strong><br>Use as setas nos cantos superiores para trocar de página.';
+ document.body.appendChild(hint);
+ let timer=0;
+ function showHint(){
+   if(!document.documentElement.classList.contains('mob'))return;
+   hint.classList.add('show');clearTimeout(timer);
+   timer=setTimeout(()=>hint.classList.remove('show'),7200);
+ }
+ const openButton=document.querySelector('#v1b');
+ if(openButton)openButton.addEventListener('click',()=>setTimeout(showHint,750));
+ const reader=document.querySelector('#rd');
+ if(reader){new MutationObserver(()=>{if(reader.classList.contains('on'))showHint()}).observe(reader,{attributes:true,attributeFilter:['class']})}
+ nav.addEventListener('click',e=>{if(e.target.closest('#pv,#nx'))hint.classList.remove('show')});
+})();
+
 </script></body></html>

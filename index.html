@@ -658,9 +658,7 @@ button,.btn,.chip,.tool,.ar,.pf2,.vol,.orbs i{touch-action:manipulation}
   .mob .nav,.nav{gap:14px;padding:8px 10px!important}
   .mob .nav .ar,.nav .ar{width:56px!important;min-width:56px!important;height:54px!important;min-height:54px!important}
 }
-@media(prefers-reduced-motion:reduce){
-  .nav .ar{transition:none}
-}
+
 
 
 /* ===== ULTRUM ULTIMATO · navegação superior central ===== */
@@ -791,12 +789,7 @@ body .mob .lanon .in{padding-top:calc(112px + env(safe-area-inset-top,0px))!impo
 }
 /* Animação solicitada: mantém o movimento suave mesmo se o navegador sinalizar
    prefers-reduced-motion. Os controles continuam funcionais e sem flashes. */
-@media(prefers-reduced-motion:reduce){
-  body .nav .ar,body .mob .nav .ar{
-    animation:ultrumBookFloat 3.2s ease-in-out infinite,ultrumBookGlow 2.8s ease-in-out infinite alternate!important;
-    transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease!important;
-  }
-}
+
 
 
 /* ===== ULTRUM · navegação vertical lateral minimalista ===== */
@@ -917,12 +910,7 @@ body .in, body .mob .in{
   body .in, body .mob .in{padding-right:52px!important}
 }
 /* O movimento sutil permanece ativo mesmo com redução de movimento configurada. */
-@media(prefers-reduced-motion:reduce){
-  body .nav .ar, body .mob .nav .ar{
-    animation:ultrumSideDrift 4.8s ease-in-out infinite!important;
-    transition:transform .25s ease,border-color .25s ease,background .25s ease!important;
-  }
-}
+
 
 
 /* ===== ULTRUM · navegação vertical fixada no topo e adaptável ===== */
@@ -1307,10 +1295,7 @@ html.mob body .lanon .in{padding-left:44px!important;padding-right:20px!importan
 }
 /* O pedido do leitor prevalece sobre a preferência de redução do navegador:
    somente as setas recebem um pulso discreto; transições funcionais continuam estáveis. */
-@media(prefers-reduced-motion:reduce){
- html.mob body .nav .ar{animation:ultrumArrowPulse 2.1s ease-in-out infinite!important;transition:transform .22s ease,opacity .22s ease!important}
- #ultrum-nav-hint{transition:opacity .25s ease,transform .25s ease!important}
-}
+
 
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ilan" viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v10a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L8 7zM8 7h8M12 13v2"/><path d="M4.500 2.500l1 1M19.500 2.500l-1 1M3.500 7h1.500M19 7h1.500"/></symbol><symbol id="imk" viewBox="0 0 24 24"><path d="M14.500 3.500l6 6-8.500 8.500H8l-2-2v-4zM6 16l-3 3v1.500h4.500L9 19M12 6l6 6"/></symbol></svg>
@@ -1325,19 +1310,27 @@ html.mob body .lanon .in{padding-left:44px!important;padding-right:20px!importan
 <div id="rd"><div id="prog"></div><div class="top"><button id="bk">← BIBLIOTECA</button><span id="ct">01</span></div><div id="st"></div>
 <div id="lan" aria-hidden="true"><div class="veil t"></div><div class="veil b"></div><div class="beam"></div><div class="frame"></div><div class="lens"></div></div>
 <div id="knob" aria-label="Círculo da lanterna"></div><div id="tip" role="status"></div>
-<div class="dock"><button class="tool" id="toolMenu" aria-label="Abrir ferramentas" aria-expanded="false"><span class="menuGlyph">···</span></button><button class="tool" id="tAa" aria-label="Tamanho do texto">Aa</button><button class="tool" id="tMk" aria-label="Marcador" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#imk"/></svg></button><button class="tool" id="tLan" aria-label="Lanterna de leitura" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#ilan"/></svg></button><div class="pal"><button data-c="azul" class="a" style="--c:#48aaff" aria-label="Azul"></button><button data-c="roxo" style="--c:#9a63ff" aria-label="Roxo"></button><button data-c="ouro" style="--c:#e8b64c" aria-label="Dourado"></button><button id="mclr">LIMPAR</button></div></div>
+<div class="dock"><button class="tool" id="toolMenu" aria-label="Abrir ferramentas" aria-expanded="false"><span class="menuGlyph">···</span></button><button class="tool" id="tAa" aria-label="Tamanho do texto">Aa</button><button class="tool" id="tMk" aria-label="Marcador" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#imk"/></svg></button><button class="tool" id="tLan" aria-label="Lanterna de leitura" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#ilan"/></svg></button><button class="tool" id="tHelp" aria-label="Guia e instruções" title="Guia (H)" type="button"><span style="font:600 21px Georgia,serif">?</span></button><div class="pal"><button data-c="azul" class="a" style="--c:#48aaff" aria-label="Azul"></button><button data-c="roxo" style="--c:#9a63ff" aria-label="Roxo"></button><button data-c="ouro" style="--c:#e8b64c" aria-label="Dourado"></button><button id="mclr">LIMPAR</button></div></div>
+<div id="ug" role="dialog" aria-modal="true" aria-labelledby="ugT" aria-hidden="true"><div class="ugc"><button class="ugx" data-x aria-label="Fechar guia" type="button">×</button><h4 id="ugT">Guia rápido</h4><p class="ugs">Feche quando quiser. Reabra pelo botão <b>?</b>.</p>
+<div class="ugi"><i>→</i><div><b>Páginas</b>Use as setas <b>←</b> e <b>→</b> no canto superior.</div></div>
+<div class="ugi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#ilan"/></svg></i><div><b>Lanterna</b>Ilumina uma linha e desfoca o resto. Toque no círculo e arraste para a próxima linha.</div></div>
+<div class="ugi"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#imk"/></svg></i><div><b>Marcador</b>Escolha a cor e toque nas linhas que quer guardar. Toque de novo para desmarcar.</div></div>
+<div class="ugi"><i style="font:600 15px Georgia,serif">Aa</i><div><b>Texto</b>Cada toque aumenta o tamanho. No terceiro, volta ao normal.</div></div>
+<div class="ugi"><i>···</i><div><b>Ferramentas</b>No celular, todas ficam dentro do botão <b>···</b>. Toque fora para recolher.</div></div>
+<p class="ugk">PC: <b>L</b> lanterna · <b>M</b> marcador · <b>T</b> texto · <b>H</b> guia · <b>Esc</b> fecha</p>
+<div class="ugb"><button class="btn" data-x type="button">FECHAR</button><button class="btn" id="ugTry" type="button">TESTAR LANTERNA</button></div></div></div>
 <div id="toast" role="status"></div>
 <div id="intro"><div id="spot"></div><div class="ib"><h4>Conheça a lanterna</h4><p>Ela ilumina uma linha por vez, aumenta o texto e desfoca o resto.</p><p>1. Ligue a lanterna aqui embaixo.<br>2. <span class="clk">Clique</span> no círculo.<br>3. Arraste para a próxima linha, mesmo com o dedo fora do texto. Soltou, ela fica.</p><p class="page-hint"><b>PARA VIRAR AS PÁGINAS:</b> use as setas no rodapé. A seta <strong>→</strong> avança e a <strong>←</strong> volta.</p><div class="row"><button class="btn" id="ino">DEPOIS</button><button class="btn" id="igo">EXPERIMENTAR</button></div><div class="arw">↓</div></div></div>
 <div class="nav"><button class="ar" id="pv" aria-label="Voltar página" title="Voltar página" type="button">←</button><div id="pd"></div><button class="ar" id="nx" aria-label="Avançar para a próxima página" title="Avançar para a próxima página" type="button">→</button></div></div>
-<button id="dbgb">DBG</button><div id="dbg"></div>
+
 <script>
 const DL=[];let ER=0;function log(m){DL.push(new Date().toISOString().slice(11,19)+' '+m);const d=document.getElementById('dbg');if(d){d.textContent=DL.slice(-80).join('\n');d.scrollTop=1e9}}
 Element.prototype.animate||(Element.prototype.animate=function(k,o){const d=o&&o.duration||0;log('WAAPI ausente: fallback');return{finished:new Promise(r=>setTimeout(r,d)),cancel(){},set onfinish(f){setTimeout(f,d)}}});
 Element.prototype.getAnimations||(Element.prototype.getAnimations=()=>[]);
-addEventListener('error',e=>{ER++;log('ERRO: '+e.message+' @'+(e.lineno||'?'));document.getElementById('dbgb').style.cssText+=';color:#fff;border-color:#f55;background:#400'});
+addEventListener('error',e=>{ER++;log('ERRO: '+e.message+' @'+(e.lineno||'?'));(document.getElementById('dbgb')||{style:{}}).style.cssText+=';color:#fff;border-color:#f55;background:#400'});
 addEventListener('unhandledrejection',e=>{ER++;log('PROMISE: '+e.reason)});
 let AN=0;addEventListener('animationstart',e=>{AN++;if(AN<=12)log('anim ok: '+e.animationName)},true);
-document.getElementById('dbgb').onclick=()=>{const d=document.getElementById('dbg');d.style.display=d.style.display=='block'?'none':'block'};
+(document.getElementById('dbgb')||{style:{}}).onclick=()=>{const d=document.getElementById('dbg');d.style.display=d.style.display=='block'?'none':'block'};
 log('animações ULTRUM ativas; efeitos mantidos independentemente da preferência de movimento reduzido');log('WAAPI: '+!!document.documentElement.animate+' | tela '+innerWidth+'x'+innerHeight);
 const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 window.MOBF=()=>document.documentElement.classList.contains('mob');
@@ -1346,9 +1339,9 @@ $('#dvm').onclick=()=>pickDev(1);$('#dvp').onclick=()=>pickDev(0);
 const tween=(el,a,b,ms=900)=>{const t=performance.now();(function f(n){const p=Math.min(1,(n-t)/ms),e=1-Math.pow(1-p,3);el.textContent=Math.round(a+(b-a)*e);if(p<1)requestAnimationFrame(f)})(t)};
 /* background particles */
 const cv=$('#bg'),cx=cv.getContext('2d');let W,H,ps=[];
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;ps=Array.from({length:Math.min(70,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,v:Math.random()*.25+.05,a:Math.random()}))}
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;const lite=matchMedia('(max-width:760px), (pointer:coarse)').matches;ps=Array.from({length:Math.min(lite?24:48,W/(lite?28:20))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.4,v:Math.random()*.22+.05,a:Math.random()}))}
 let MX=-9e3,MY=-9e3;addEventListener('pointermove',e=>{MX=e.clientX;MY=e.clientY});rs();addEventListener('resize',rs);
-(function dr(){cx.clearRect(0,0,W,H);for(const p of ps){p.y-=p.v;p.a+=.012;{const dx=MX-p.x,dy=MY-p.y;if(dx*dx+dy*dy<22500){p.x+=dx*.004;p.y+=dy*.004;cx.globalAlpha=.22;cx.strokeStyle='#8bd3ff';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(MX,MY);cx.stroke()}}if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.globalAlpha=.15+.4*Math.abs(Math.sin(p.a));cx.fillStyle='#8bd3ff';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}requestAnimationFrame(dr)})();
+let bgLast=0;(function dr(now=0){requestAnimationFrame(dr);if(document.hidden)return;if(now-bgLast<50)return;bgLast=now;cx.clearRect(0,0,W,H);for(const p of ps){p.y-=p.v;p.a+=.012;{const dx=MX-p.x,dy=MY-p.y;if(dx*dx+dy*dy<22500){p.x+=dx*.004;p.y+=dy*.004;cx.globalAlpha=.22;cx.strokeStyle='#8bd3ff';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(MX,MY);cx.stroke()}}if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.globalAlpha=.15+.4*Math.abs(Math.sin(p.a));cx.fillStyle='#8bd3ff';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}})();
 /* boas-vindas → nome */
 let hiDone=0,hiT=0,hiAt=0;
 function hello(){const P=ld(PK,[]);if(P.length){showRT(P);return}hiAt=performance.now();$('#oi').classList.remove('off');hiT=setTimeout(toName,9000)}
@@ -1720,7 +1713,7 @@ ch.forEach(c=>c.onclick=()=>{ch.forEach(x=>x.classList.remove('a'));c.classList.
 {let on=0;const b=$('#ob2');b.onclick=()=>{on=!on;$('#b1').style.width=on?'100%':0;$('#b2').style.width=on?'18%':0;tween($('#v1'),on?0:100,on?100:0,1000);tween($('#v2'),on?0:18,on?18:0,1000);setTimeout(()=>{$('#v1').textContent+='%';$('#v2').textContent+='%'},1050);b.textContent=on?'LIMPAR':'OBSERVAR'}}
 /* ===== sem seleção / menu / arrasto ===== */
 ['contextmenu','selectstart','dragstart'].forEach(t=>document.addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest('input.ni')))e.preventDefault()}));
-if(location.hash=='#debug')$('#dbgb').style.display='block';
+if(location.hash=='#debug')(document.getElementById('dbgb')||{style:{}}).style.display='block';
 
 /* ===== ferramentas de leitura ===== */
 {const rd=$('#rd'),lan=$('#lan'),vt=lan.querySelector('.veil.t'),vb=lan.querySelector('.veil.b'),beam=lan.querySelector('.beam'),lens=lan.querySelector('.lens'),frame=lan.querySelector('.frame'),knob=$('#knob'),tip=$('#tip'),toast=$('#toast'),intro=$('#intro');
@@ -1821,7 +1814,10 @@ addEventListener('pointerdown',e=>{if(!L.on||busy||!rd.classList.contains('on')|
  if(L.pending)return;
  e.preventDefault();L.scroll=null;
  if(L.wait){activate(onKnob?L.knobY:e.clientY)}else{build();if(!onKnob)focus(nearest(e.clientY))}
- L.drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,y:e.clientY,moved:false,h:false}},{passive:false});
+ L.drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,y:e.clientY,moved:false,h:false};
+ const captureTarget=onKnob?knob:st;
+ try{if(captureTarget.setPointerCapture)captureTarget.setPointerCapture(e.pointerId)}catch(_){}
+},{passive:false});
 addEventListener('pointermove',e=>{const d=L.drag;if(!d||e.pointerId!=d.id)return;
  const dx=e.clientX-d.x0,dy=e.clientY-d.y0;
  if(!d.moved&&Math.hypot(dx,dy)>8){d.moved=true;d.h=Math.abs(dx)>Math.abs(dy)*1.5}
@@ -1874,7 +1870,11 @@ $('#tLan').onclick=()=>{intro.classList.remove('s');setLan(!L.on)};
 const toolDock=$('.dock'),toolMenu=$('#toolMenu');
 function expandTools(){toolDock.classList.add('expanded');toolMenu.setAttribute('aria-expanded','true');toolMenu.setAttribute('aria-label','Recolher ferramentas')}
 function collapseTools(){toolDock.classList.remove('expanded');toolMenu.setAttribute('aria-expanded','false');toolMenu.setAttribute('aria-label','Abrir ferramentas')}
-toolMenu.addEventListener('click',()=>toolDock.classList.contains('expanded')?collapseTools():expandTools());
+toolMenu.addEventListener('click',e=>{
+ e.preventDefault();
+ const isOpen=toolDock.classList.contains('expanded');
+ if(isOpen) collapseTools(); else expandTools();
+});
 
 /* --- apresentação na primeira entrada --- */
 let shown=0;
@@ -2034,4 +2034,723 @@ document.addEventListener('input',e=>{if(e.target.matches('input[type=range],.sl
  nav.addEventListener('click',e=>{if(e.target.closest('#pv,#nx'))hint.classList.remove('show')});
 })();
 
-</script></body></html>
+</script>
+<style id="ultrum-mobile-performance-fix">
+/* Correção responsiva real: o modo móvel é aplicado automaticamente */
+@media (max-width: 760px), (pointer: coarse) {
+  html, body { width:100%; max-width:100%; overscroll-behavior:none; }
+  #bg { opacity:.24; }
+  body:before { animation:none !important; opacity:.35; }
+  .dock {
+    position:fixed !important; left:auto !important; right:max(12px, env(safe-area-inset-right)) !important;
+    bottom:calc(18px + env(safe-area-inset-bottom)) !important; top:auto !important;
+    translate:0 0 !important; z-index:30 !important;
+    display:flex !important; flex-direction:column !important; align-items:flex-end !important;
+    gap:9px !important; padding:0 !important; border:0 !important; border-radius:0 !important;
+    background:transparent !important; box-shadow:none !important; pointer-events:none;
+  }
+  .dock > * { pointer-events:auto; }
+  .dock #toolMenu {
+    display:grid !important; width:54px !important; height:54px !important;
+    border:1px solid #80cfff !important; color:#e5f6ff !important;
+    background:rgba(5,20,34,.88) !important; box-shadow:0 0 0 3px #48aaff20,0 0 22px #48aaff66 !important;
+    font-size:25px !important; touch-action:manipulation; -webkit-appearance:none;
+  }
+  .dock .tool:not(#toolMenu) {
+    display:none !important; width:48px !important; height:48px !important;
+    background:rgba(5,20,34,.94) !important; border:1px solid #579ac7 !important;
+    box-shadow:0 4px 16px #0009 !important; opacity:1 !important; pointer-events:none;
+  }
+  .dock.expanded .tool:not(#toolMenu) {
+    display:grid !important; pointer-events:auto !important;
+    animation:ultrumToolReveal .22s ease-out both;
+  }
+  .dock.expanded #toolMenu { transform:rotate(45deg); }
+  .dock .pal { display:none !important; position:relative !important; left:auto !important; right:auto !important;
+    bottom:auto !important; translate:0 0 !important; max-width:min(76vw,300px) !important;
+    flex-wrap:wrap !important; background:rgba(4,15,27,.96) !important; z-index:32; }
+  .dock.expanded .pal { display:flex !important; }
+  .dock .tool:focus-visible { outline:2px solid #c7edff; outline-offset:3px; }
+  #toast { z-index:35 !important; }
+  .pg, .in { max-width:100vw; }
+  .pg img, .pg video, .pg canvas, .pg svg { max-width:100%; }
+  .pg * { -webkit-tap-highlight-color:transparent; }
+  .scr, #rd { -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+  .pg .box, .pg .cd, .pg .mind { box-shadow:0 5px 18px #0006 !important; }
+}
+@keyframes ultrumToolReveal { from {opacity:0; transform:translateY(7px) scale(.92)} to {opacity:1; transform:none} }
+@media (max-width:760px) {
+  .nav { z-index:24 !important; }
+  .dock { bottom:calc(14px + env(safe-area-inset-bottom)) !important; }
+  .dock.expanded { gap:7px !important; }
+  .dock.expanded .tool:not(#toolMenu) { animation-duration:.16s !important; }
+  #st { padding-bottom:calc(110px + env(safe-area-inset-bottom)) !important; }
+}
+
+</style>
+
+
+
+<style id="ultrum-device-picker">
+#dv .dbs{align-items:stretch}
+#dv .dvb{transition:transform .35s ease,filter .35s ease,box-shadow .35s ease,border-color .35s ease;filter:brightness(.68);opacity:.8}
+#dv .dvb.detected{transform:scale(1.045);filter:brightness(1.25);opacity:1;border-color:#b4e5ff;box-shadow:0 0 0 2px #48aaff55,0 0 32px #48aaffaa,inset 0 0 28px #48aaff40;animation:deviceGlow 1.7s ease-in-out infinite}
+#dv .dvb.detected:after{content:'✓ PLATAFORMA IDENTIFICADA';font:600 10px/1.4 Arial,sans-serif;letter-spacing:.08em;color:#c8efff;text-shadow:0 0 10px #48aaff}
+#dv .dvi .dvw#device-confirm{border-color:#4e9fd6;background:rgba(6,24,39,.9);color:#cceaff}
+@keyframes deviceGlow{0%,100%{box-shadow:0 0 0 2px #48aaff40,0 0 22px #48aaff66,inset 0 0 16px #48aaff25}50%{box-shadow:0 0 0 3px #48aaff66,0 0 38px #48aaffbb,inset 0 0 30px #48aaff50}}
+
+</style>
+
+
+
+<style id="ultrum-mobile-touch-final">
+/* Toque preciso, área segura e controles dentro do enquadramento */
+@media (max-width: 760px), (pointer: coarse) {
+  html, body { min-height:100%; min-height:100dvh; }
+  #rd, #st { min-height:0; }
+  #st {
+    box-sizing:border-box;
+    padding-left:max(14px, env(safe-area-inset-left)) !important;
+    padding-right:max(76px, calc(58px + env(safe-area-inset-right))) !important;
+    padding-bottom:calc(174px + env(safe-area-inset-bottom)) !important;
+    overflow-wrap:anywhere;
+  }
+  .dock {
+    max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow:visible;
+    right:max(10px, env(safe-area-inset-right)) !important;
+    bottom:max(12px, env(safe-area-inset-bottom)) !important;
+    gap:8px !important;
+  }
+  .dock #toolMenu { width:56px !important; height:56px !important; min-width:56px; min-height:56px; }
+  .dock .tool:not(#toolMenu) { width:50px !important; height:50px !important; min-width:50px; min-height:50px; }
+  .dock button, #knob, #tip { touch-action:manipulation; -webkit-user-select:none; user-select:none; }
+  #knob { touch-action:none !important; }
+  #lan, #lan .veil, #lan .beam, #lan .lens { pointer-events:none; }
+  .nav button, .nav a, .top button { min-width:44px; min-height:44px; }
+}
+@media (max-width: 760px) and (orientation: landscape), (max-height: 520px) and (pointer: coarse) {
+  .dock {
+    flex-direction:row !important;
+    align-items:center !important;
+    gap:6px !important;
+    right:max(8px, env(safe-area-inset-right)) !important;
+    bottom:max(8px, env(safe-area-inset-bottom)) !important;
+  }
+  .dock #toolMenu { width:46px !important; height:46px !important; min-width:46px; min-height:46px; }
+  .dock .tool:not(#toolMenu) { width:42px !important; height:42px !important; min-width:42px; min-height:42px; }
+  .dock.expanded .pal { max-width:42vw !important; }
+  #st { padding-bottom:calc(105px + env(safe-area-inset-bottom)) !important; }
+}
+
+</style>
+
+
+
+<style id="ultrum-marker-position-fix">
+/* Paleta do marcador: painel independente, horizontal e dentro da tela */
+@media (max-width: 760px), (pointer: coarse) {
+  .dock.expanded .pal {
+    position:fixed !important;
+    left:max(8px, env(safe-area-inset-left)) !important;
+    right:max(8px, env(safe-area-inset-right)) !important;
+    bottom:calc(78px + env(safe-area-inset-bottom)) !important;
+    width:auto !important;
+    max-width:none !important;
+    min-width:0 !important;
+    box-sizing:border-box !important;
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:wrap !important;
+    justify-content:center !important;
+    align-items:center !important;
+    gap:10px !important;
+    padding:10px 12px !important;
+    border-radius:18px !important;
+    background:rgba(3, 13, 24, .94) !important;
+    border:1px solid rgba(93, 181, 239, .8) !important;
+    box-shadow:0 8px 26px rgba(0,0,0,.65), 0 0 18px rgba(72,170,255,.2) !important;
+    translate:0 0 !important;
+    z-index:50 !important;
+  }
+  .dock.expanded .pal button[data-c] {
+    flex:0 0 30px !important;
+    width:30px !important;
+    height:30px !important;
+    min-width:30px !important;
+    min-height:30px !important;
+    display:block !important;
+  }
+  .dock.expanded .pal #mclr {
+    flex:0 0 auto !important;
+    min-height:32px !important;
+    padding:7px 10px !important;
+    margin-left:2px !important;
+    white-space:nowrap !important;
+    border-radius:10px !important;
+    background:rgba(25,53,75,.8) !important;
+  }
+}
+@media (max-width: 390px) {
+  .dock.expanded .pal {
+    left:max(6px, env(safe-area-inset-left)) !important;
+    right:max(6px, env(safe-area-inset-right)) !important;
+    bottom:calc(72px + env(safe-area-inset-bottom)) !important;
+    gap:8px !important;
+    padding:9px 8px !important;
+  }
+}
+</style>
+
+
+<style id="ultrum-visual-touch-polish">
+/* Cartão explicativo: impede textos e símbolos de se sobreporem em telas estreitas */
+.lg {
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  align-items:stretch;
+  gap:12px 14px !important;
+  padding:16px !important;
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(5,16,28,.98),rgba(2,7,13,.98)) !important;
+  border:1px solid rgba(76,157,214,.42) !important;
+  border-radius:18px !important;
+  box-shadow:inset 0 1px 0 rgba(190,226,255,.06),0 10px 28px rgba(0,0,0,.22);
+}
+.lg > div {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 9px;
+  border:1px solid rgba(91,145,184,.17);
+  border-radius:12px;
+  background:rgba(9,25,40,.66);
+  box-sizing:border-box;
+  line-height:1.4 !important;
+}
+.lg > div > span { display:block; min-width:0; overflow-wrap:anywhere; }
+.lg b {
+  display:block;
+  max-width:100%;
+  margin:0 0 3px;
+  font-size:10px !important;
+  line-height:1.25 !important;
+  letter-spacing:.1em !important;
+  overflow-wrap:anywhere;
+}
+.lg .sw { width:28px; height:28px; flex:0 0 28px; }
+.lg p {
+  margin:2px 0 0 !important;
+  padding:10px 8px 0;
+  border-top:1px solid rgba(91,145,184,.18);
+  line-height:1.55 !important;
+}
+@media (max-width: 620px) {
+  .lg { grid-template-columns:minmax(0,1fr) !important; gap:8px !important; padding:11px !important; }
+  .lg > div { padding:8px 10px; }
+  .lg > div > span { font-size:11px; }
+}
+@media (max-width: 360px) {
+  .lg { padding:9px !important; }
+  .lg .sw { width:25px; height:25px; flex-basis:25px; }
+  .lg b { font-size:9px !important; }
+}
+
+/* Controles do destacador e da lanterna: alvos de toque confortáveis */
+@media (max-width: 760px), (pointer:coarse) {
+  #st { touch-action:pan-y; -webkit-tap-highlight-color:transparent; }
+  .dock { z-index:60 !important; }
+  .dock #toolMenu, .dock #tMk, .dock #tLan, .dock #tAa,
+  .dock .pal button, .dock #mclr {
+    touch-action:manipulation !important;
+    -webkit-tap-highlight-color:transparent;
+    cursor:pointer;
+  }
+  .dock .pal { gap:9px !important; }
+  .dock .pal button[data-c] {
+    width:42px !important; height:42px !important;
+    min-width:42px !important; min-height:42px !important;
+    flex:0 0 42px !important;
+    border:2px solid rgba(220,240,255,.45) !important;
+    box-shadow:0 2px 9px rgba(0,0,0,.35);
+  }
+  .dock .pal button[data-c].a {
+    border:3px solid #fff !important;
+    box-shadow:0 0 0 3px rgba(72,170,255,.25),0 0 17px var(--c) !important;
+    transform:scale(1.04);
+  }
+  .dock .pal #mclr { min-height:42px !important; padding:0 12px !important; }
+  #knob { width:42px; height:42px; touch-action:none !important; }
+  #tMk, #tLan, #tAa { min-width:48px; min-height:48px; }
+}
+@media (max-height:520px) and (orientation:landscape) and (pointer:coarse) {
+  .dock { gap:5px !important; }
+  .dock .pal button[data-c] { width:38px !important;height:38px !important;min-width:38px !important;min-height:38px !important;flex-basis:38px !important; }
+}
+</style>
+<script id="ultrum-marker-touch-polish">
+(()=>{
+  const st=document.querySelector('#st');
+  const dock=document.querySelector('.dock');
+  if(!st || !dock) return;
+
+  /* Garante que cancelar um gesto (ex.: sistema interrompe o toque) não deixe seleção presa. */
+  let markerPointer=null;
+  st.addEventListener('pointerdown', e=>{
+    if(!document.documentElement.classList.contains('no-touch') && e.pointerType!=='mouse')
+      markerPointer=e.pointerId;
+  }, {passive:true});
+  const clearMarker=()=>{ markerPointer=null; };
+  st.addEventListener('pointercancel', clearMarker, {passive:true});
+  st.addEventListener('lostpointercapture', clearMarker, {passive:true});
+
+  /* As cores continuam selecionáveis por toque; clique é mantido para mouse/teclado. */
+  dock.querySelectorAll('.pal [data-c]').forEach(btn=>{
+    btn.setAttribute('aria-pressed', btn.classList.contains('a') ? 'true' : 'false');
+    btn.addEventListener('click', ()=>{
+      dock.querySelectorAll('.pal [data-c]').forEach(b=>
+        b.setAttribute('aria-pressed', b===btn ? 'true' : 'false'));
+    });
+  });
+})();
+</script>
+
+
+<style id="ultrum-menu-nav-final-fix">
+@media (max-width: 760px), (pointer: coarse) {
+  /* Setas permanecem no canto superior direito, sem cruzar a área da Biblioteca. */
+  .nav {
+    position:fixed !important;
+    top:calc(8px + env(safe-area-inset-top, 0px)) !important;
+    bottom:auto !important;
+    left:auto !important;
+    right:max(8px, env(safe-area-inset-right, 0px)) !important;
+    width:max-content !important;
+    max-width:44vw !important;
+    display:flex !important;
+    flex-direction:row !important;
+    justify-content:flex-end !important;
+    align-items:center !important;
+    gap:6px !important;
+    padding:0 !important;
+    margin:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    z-index:14 !important;
+  }
+  .nav .ar {
+    flex:0 0 34px !important;
+    width:34px !important;
+    min-width:34px !important;
+    height:34px !important;
+    min-height:34px !important;
+    padding:0 !important;
+    border-radius:50% !important;
+  }
+  .top {
+    z-index:15 !important;
+    padding-left:max(14px, env(safe-area-inset-left, 0px)) !important;
+    padding-right:max(12px, env(safe-area-inset-right, 0px)) !important;
+  }
+  .top #bk {
+    position:relative !important;
+    z-index:16 !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    min-height:42px !important;
+    max-width:calc(100vw - 112px) !important;
+    padding-right:8px !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+  /* O botão de ferramentas alterna claramente entre abrir e recolher. */
+  .dock #toolMenu {
+    position:relative;
+    z-index:65 !important;
+    touch-action:manipulation !important;
+    -webkit-tap-highlight-color:transparent;
+    transform:rotate(0deg) !important;
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+  }
+  .dock.expanded #toolMenu {
+    transform:rotate(45deg) !important;
+    border-color:#9bdcff !important;
+    box-shadow:0 0 0 2px #48aaff22,0 0 22px #48aaff88 !important;
+  }
+  .dock:not(.expanded) .tool:not(#toolMenu),
+  .dock:not(.expanded) .pal {
+    display:none !important;
+    pointer-events:none !important;
+  }
+  .dock.expanded .tool:not(#toolMenu),
+  .dock.expanded .pal {
+    pointer-events:auto !important;
+  }
+}
+@media (max-width:360px) and (pointer:coarse) {
+  .nav { right:6px !important; gap:4px !important; }
+  .nav .ar { flex-basis:31px !important; width:31px !important; min-width:31px !important; height:31px !important; min-height:31px !important; }
+  .top #bk { max-width:calc(100vw - 92px) !important; font-size:8px !important; }
+}
+</style>
+
+
+
+<style id="ultrum-navigation-single-system">
+/* Navegação única: dois botões reais, lado a lado, no topo direito.
+   A área esquerda fica livre para o botão BIBLIOTECA. */
+#rd > .nav {
+  position:fixed !important;
+  inset:calc(7px + env(safe-area-inset-top,0px)) 8px auto auto !important;
+  left:auto !important;
+  right:max(8px,env(safe-area-inset-right,0px)) !important;
+  bottom:auto !important;
+  width:auto !important;
+  max-width:100px !important;
+  max-height:none !important;
+  height:auto !important;
+  overflow:visible !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:7px !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  pointer-events:none !important;
+  z-index:45 !important;
+  transform:none !important;
+  translate:0 0 !important;
+}
+#rd > .nav #pd { display:none !important; }
+#rd > .nav #pv,
+#rd > .nav #nx {
+  display:grid !important;
+  position:relative !important;
+  inset:auto !important;
+  flex:0 0 40px !important;
+  width:40px !important;
+  min-width:40px !important;
+  max-width:40px !important;
+  height:40px !important;
+  min-height:40px !important;
+  max-height:40px !important;
+  place-items:center !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:1px solid rgba(123,195,235,.72) !important;
+  border-radius:50% !important;
+  color:#e9f8ff !important;
+  background:rgba(3,15,25,.48) !important;
+  box-shadow:0 0 12px rgba(62,167,239,.2),inset 0 1px 0 rgba(255,255,255,.13) !important;
+  font:400 27px/1 Arial,sans-serif !important;
+  text-shadow:0 0 8px #63bdff,0 0 17px #238fe5 !important;
+  pointer-events:auto !important;
+  opacity:1 !important;
+  transform:none !important;
+  animation:none !important;
+  touch-action:manipulation !important;
+  -webkit-tap-highlight-color:transparent !important;
+}
+#rd > .nav #pv:after,
+#rd > .nav #nx:after { content:none !important; display:none !important; }
+#rd > .nav #pv:disabled,
+#rd > .nav #nx:disabled { opacity:.32 !important; pointer-events:none !important; }
+#rd > .top { position:relative !important; z-index:44 !important; }
+#rd > .top #bk {
+  max-width:calc(100vw - 112px) !important;
+  position:relative !important;
+  z-index:44 !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+}
+@media (max-width:390px) {
+  #rd > .nav { right:max(6px,env(safe-area-inset-right,0px)) !important; gap:5px !important; }
+  #rd > .nav #pv, #rd > .nav #nx {
+    flex-basis:36px !important;width:36px !important;min-width:36px !important;
+    max-width:36px !important;height:36px !important;min-height:36px !important;
+    max-height:36px !important;font-size:24px !important;
+  }
+  #rd > .top #bk { max-width:calc(100vw - 96px) !important; }
+}
+/* Ferramentas permanecem presas à área visível; expansão não cria coluna fora da tela. */
+@media (max-width:760px), (pointer:coarse) {
+  #rd > .dock {
+    position:fixed !important;
+    left:auto !important;
+    right:max(8px,env(safe-area-inset-right,0px)) !important;
+    top:auto !important;
+    bottom:max(10px,env(safe-area-inset-bottom,0px)) !important;
+    width:auto !important;
+    max-width:calc(100vw - 16px) !important;
+    max-height:calc(100dvh - 90px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) !important;
+    overflow:visible !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-end !important;
+    justify-content:flex-end !important;
+    gap:7px !important;
+    z-index:60 !important;
+    translate:0 0 !important;
+  }
+  #rd > .dock.expanded {
+    overflow-y:auto !important;
+    overscroll-behavior:contain !important;
+    scrollbar-width:none !important;
+  }
+  #rd > .dock.expanded::-webkit-scrollbar { display:none !important; }
+}
+@media (max-height:480px) and (orientation:landscape) and (pointer:coarse) {
+  #rd > .dock { max-height:calc(100dvh - 66px - env(safe-area-inset-bottom,0px)) !important; }
+}
+</style>
+
+
+<style id="ultrum-header-layout-clean">
+@media (max-width:760px), (pointer:coarse) {
+  /* Cabeçalho em uma única linha: Biblioteca à esquerda, setas à direita. */
+  #rd { overflow:hidden !important; }
+  #rd > .top {
+    position:fixed !important;
+    top:calc(7px + env(safe-area-inset-top,0px)) !important;
+    left:max(12px,env(safe-area-inset-left,0px)) !important;
+    right:112px !important;
+    width:auto !important;
+    min-width:0 !important;
+    height:42px !important;
+    box-sizing:border-box !important;
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:0 !important;
+    padding:0 !important;
+    margin:0 !important;
+    background:transparent !important;
+    border:0 !important;
+    z-index:46 !important;
+    overflow:visible !important;
+  }
+  #rd > .top #bk {
+    display:inline-flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:7px !important;
+    width:auto !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    height:38px !important;
+    min-height:38px !important;
+    box-sizing:border-box !important;
+    padding:0 8px 0 2px !important;
+    margin:0 !important;
+    white-space:nowrap !important;
+    word-break:keep-all !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+    font-size:10px !important;
+    line-height:1 !important;
+    letter-spacing:.18em !important;
+    text-align:left !important;
+    border:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  #rd > .top #ct { display:none !important; }
+  #rd > .nav {
+    position:fixed !important;
+    top:calc(7px + env(safe-area-inset-top,0px)) !important;
+    right:max(8px,env(safe-area-inset-right,0px)) !important;
+    left:auto !important;
+    bottom:auto !important;
+    width:auto !important;
+    height:40px !important;
+    max-width:86px !important;
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    gap:6px !important;
+    padding:0 !important;
+    margin:0 !important;
+    overflow:visible !important;
+    z-index:47 !important;
+    pointer-events:none !important;
+  }
+  #rd > .nav #pd { display:none !important; }
+  #rd > .nav #pv, #rd > .nav #nx {
+    display:grid !important;
+    flex:0 0 38px !important;
+    width:38px !important; min-width:38px !important; max-width:38px !important;
+    height:38px !important; min-height:38px !important; max-height:38px !important;
+    box-sizing:border-box !important;
+    place-items:center !important;
+    font-size:24px !important;
+    line-height:1 !important;
+    padding:0 !important;
+    margin:0 !important;
+    pointer-events:auto !important;
+  }
+  /* Evita rolagem horizontal fantasma e reserva espaço abaixo do cabeçalho fixo. */
+  #rd > #st {
+    box-sizing:border-box !important;
+    max-width:100vw !important;
+    overflow-x:hidden !important;
+    padding-top:calc(62px + env(safe-area-inset-top,0px)) !important;
+  }
+  #rd > #st * { max-width:100%; }
+}
+@media (max-width:390px) {
+  #rd > .top { right:94px !important; }
+  #rd > .top #bk { font-size:9px !important; letter-spacing:.14em !important; }
+  #rd > .nav { gap:4px !important; }
+  #rd > .nav #pv, #rd > .nav #nx {
+    flex-basis:35px !important;width:35px !important;min-width:35px !important;
+    max-width:35px !important;height:35px !important;min-height:35px !important;max-height:35px !important;
+  }
+}
+</style>
+
+<style id="ultrum-final">
+/* ===== ULTRUM FINAL · limpo, rápido, sem depender de "reduzir movimento" ===== */
+#dbg,#dbgb,#intro{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,.tool,.btn,.ar,.dvb{touch-action:manipulation}
+.tab-hidden *,.tab-hidden *:before,.tab-hidden *:after{animation-play-state:paused!important}
+html.mob *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.mob .dots{-webkit-box-reflect:unset}
+html.mob .scr.off{filter:none;transform:scale(1.02)}
+.tool,.btn,.ar{will-change:transform}
+#dv .dvi .dvw#device-confirm{margin:14px 0}
+/* guia */
+#ug{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(0,4,10,.6);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s}
+#ug.s{opacity:1;visibility:visible;transition:opacity .22s ease}
+.ugc{position:relative;width:min(460px,100%);max-height:min(84dvh,660px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:22px 20px 18px;border:1px solid #3d84b8;border-radius:22px;background:linear-gradient(150deg,#0a2236,#02070c);box-shadow:0 20px 60px #000,0 0 40px #48aaff44;transform:translateY(22px) scale(.97);transition:transform .34s var(--e)}
+#ug.s .ugc{transform:none}
+.ugc h4{font-weight:400;font-size:22px;padding-right:48px}
+.ugs{font:12px/1.5 sans-serif;color:#8fa9bf;margin:4px 0 14px}
+.ugx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid #3d84b8;background:#04101bcc;font:26px/1 Arial,sans-serif;color:#e4f6ff}
+.ugi{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid #16344c;font:13px/1.55 sans-serif;color:#b7ccdc}
+.ugi i{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #2c6a99;display:grid;place-items:center;font-style:normal;color:#c5eaff;background:#04101b}
+.ugi i svg{width:20px;height:20px}
+.ugi b{display:block;color:#eaf6ff;font-size:14px;margin-bottom:1px}
+.ugk{font:11px/1.6 sans-serif;color:#7fa3bf;margin:10px 0 4px;letter-spacing:.03em}
+.ugb{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.ugb .btn{padding:12px 16px;letter-spacing:.12em;font-size:12px}
+@media(max-width:760px){#ug{place-items:end center;padding:0}.ugc{width:100%;max-height:80dvh;border-radius:22px 22px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(100%)}#ug.s .ugc{transform:none}}
+/* PC: movimento suave nas ferramentas */
+html.pc .tool{transition:transform .25s var(--e),box-shadow .25s,background .25s,color .25s}
+html.pc .tool:hover{transform:translateY(-2px) scale(1.08);box-shadow:0 6px 24px #48aaff55}
+html.pc #toolMenu{display:none}
+</style><script id="ultrum-final-js">
+(()=>{
+const $=s=>document.querySelector(s),root=document.documentElement;
+const tryS=(f,d)=>{try{return f()}catch(e){return d}};
+/* ---- identificação precisa do aparelho ---- */
+const ua=navigator.userAgent||'',tp=navigator.maxTouchPoints||0,
+ coarse=matchMedia('(pointer:coarse)').matches,nohov=matchMedia('(hover:none)').matches,
+ phoneUA=/Android.*Mobile|iPhone|iPod|Windows Phone|Opera Mini|IEMobile/i.test(ua),
+ tabUA=/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)||(/Macintosh/.test(ua)&&tp>1);
+const kind=()=>{const w=Math.min(innerWidth,innerHeight);
+ if(phoneUA||(coarse&&nohov&&w<=520))return 'phone';
+ if(tabUA||(coarse&&nohov))return 'tablet';
+ return 'pc'};
+const dv=$('#dv'),bm=$('#dvm'),bp=$('#dvp');
+if(dv&&bm&&bp){
+ const info=document.createElement('div');info.id='device-confirm';info.className='dvw';info.setAttribute('role','status');
+ const box=dv.querySelector('.dvi'),bs=dv.querySelector('.dbs');if(box&&bs)box.insertBefore(info,bs);
+ const label={phone:'Celular (tela vertical)',tablet:'Tablet (usa o layout de celular)',pc:'PC (computador)'};
+ const apply=()=>{if(dv.classList.contains('off'))return;const k=kind(),m=k!='pc';
+  bm.classList.toggle('detected',m);bp.classList.toggle('detected',!m);
+  info.textContent='Identificamos: '+label[k]+'. Toque na opção destacada para continuar. Se estiver errado, escolha a outra.'};
+ apply();addEventListener('resize',apply,{passive:true});addEventListener('orientationchange',()=>setTimeout(apply,150),{passive:true});
+}
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('tab-hidden',document.hidden));
+/* ---- guia (substitui a tela preta) ---- */
+const ug=$('#ug'),rd=$('#rd'),dock=$('.dock'),menu=$('#toolMenu');let open=0;
+const openG=()=>{open=1;ug.classList.add('s');ug.setAttribute('aria-hidden','false')};
+const closeG=()=>{open=0;ug.classList.remove('s');ug.setAttribute('aria-hidden','true');tryS(()=>localStorage.setItem('ultrum_guide_seen','1'))};
+$('#tHelp').addEventListener('click',()=>open?closeG():openG());
+ug.addEventListener('click',e=>{if(e.target===ug||e.target.closest('[data-x]'))closeG()});
+$('#ugTry').addEventListener('click',()=>{closeG();setTimeout(()=>$('#tLan').click(),200)});
+const intro=$('#intro');
+if(intro)new MutationObserver(()=>{if(intro.classList.contains('s')){intro.classList.remove('s');tryS(()=>$('.nav').classList.remove('nav-guide'));
+ if(!tryS(()=>localStorage.getItem('ultrum_guide_seen'),null))setTimeout(openG,400)}}).observe(intro,{attributes:true,attributeFilter:['class']});
+/* ---- menu mobile: recolhe ao tocar fora e ao ligar a lanterna ---- */
+const isOpenD=()=>dock.classList.contains('expanded'),isMob=()=>root.classList.contains('mob');
+document.addEventListener('pointerdown',e=>{if(isMob()&&isOpenD()&&!open&&!rd.classList.contains('markon')&&!e.target.closest('.dock'))menu.click()},{passive:true});
+$('#tLan').addEventListener('click',()=>setTimeout(()=>{if(isMob()&&isOpenD())menu.click()},260));
+/* ---- atalhos no PC ---- */
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const t=e.target;if(t&&(t.tagName=='INPUT'||t.isContentEditable))return;
+ if(e.key=='Escape'&&open){closeG();return}
+ if(!rd.classList.contains('on')||open)return;
+ const k=e.key.toLowerCase();
+ if(k=='l')$('#tLan').click();else if(k=='m')$('#tMk').click();else if(k=='t')$('#tAa').click();else if(k=='h'||k=='?')openG()});
+})();
+</script>
+<style id="ultrum-touch-fit">
+/* ===== TOQUE + ENCAIXE · lanterna, marcador, texto, menus ===== */
+/* lanterna ligada: o navegador NÃO pode roubar o arrasto vertical (evita pointercancel) */
+.lanon #st,.lanon .pg,.lanon .in,.lanon .pg *{touch-action:none!important}
+.lanon #st{-webkit-user-select:none;user-select:none}
+#knob{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;z-index:40}
+#knob:before{inset:-16px}
+html.mob #knob{width:44px;height:44px}
+#lan,#tip{pointer-events:none}
+#tip{z-index:41;max-width:min(270px,calc(100vw - 24px))}
+/* camadas: lanterna < texto < menus < nav < guia */
+#rd>.top{z-index:44}#rd>.nav{z-index:46!important}.dock{z-index:42!important}#toast{z-index:47!important}
+/* alvos de toque confortáveis + resposta imediata */
+.tool,.ar,.pal button,.btn,.vol{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tool:active,.ar:active,.pal button:active,.btn:active{transform:scale(.9)!important;transition-duration:.08s!important}
+.pal button[data-c],.pal #mclr{position:relative;min-width:40px;min-height:40px}
+.pal button[data-c]:before,.pal #mclr:before{content:"";position:absolute;inset:-6px}
+html.mob .pal button[data-c]{width:40px;height:40px}
+/* menu mobile encaixado na área segura, nunca sai da tela */
+html.mob .dock{right:max(10px,env(safe-area-inset-right,0px))!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;max-height:calc(100dvh - 90px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-width:calc(100vw - 20px)}
+html.mob .dock .pal{max-width:min(78vw,300px)!important;flex-wrap:wrap;justify-content:flex-end;padding:10px 12px!important}
+html.mob #st{padding-right:max(72px,calc(60px + env(safe-area-inset-right,0px)))!important}
+html.mob #toast{max-width:calc(100vw - 96px)}
+html.mob #ug .ugc{max-width:100vw}
+/* PC: dock centralizado na altura, dentro da tela */
+html.pc .dock{right:calc(14px + env(safe-area-inset-right,0px));max-height:calc(100dvh - 40px)}
+@media(max-height:520px){html.mob .dock{flex-direction:row!important;flex-wrap:wrap-reverse;justify-content:flex-end}}
+</style><script id="ultrum-touch-fit-js">
+(()=>{
+const tip=document.querySelector('#tip'),dock=document.querySelector('.dock'),knob=document.querySelector('#knob');
+if(tip){
+ const mo=new MutationObserver(()=>fit());
+ function fit(){
+  tip.style.translate='0 0';
+  const r=tip.getBoundingClientRect();if(!r.width){mo.takeRecords();return}
+  const m=8,W=innerWidth,H=innerHeight;let dx=0,dy=0;
+  if(r.right>W-m)dx=W-m-r.right;if(r.left+dx<m)dx=m-r.left;
+  if(r.bottom>H-m)dy=H-m-r.bottom;if(r.top+dy<m)dy=m-r.top;
+  tip.style.translate=dx+'px '+dy+'px';mo.takeRecords();
+ }
+ mo.observe(tip,{attributes:true,attributeFilter:['style','class']});
+ addEventListener('resize',fit,{passive:true});
+}
+/* cancela gestos presos: se o sistema interromper o toque, a lanterna solta limpa */
+addEventListener('blur',()=>{try{document.dispatchEvent(new PointerEvent('pointercancel'))}catch(_){}});
+/* knob sempre dentro da tela após girar/redimensionar */
+addEventListener('orientationchange',()=>setTimeout(()=>{window.dispatchEvent(new Event('resize'))},200),{passive:true});
+})();
+</script>
+</body></html>

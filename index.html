@@ -356,10 +356,50 @@ body:before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;b
 .pf2{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 20px;min-width:120px;border:1px solid #2b6590;border-radius:20px;background:#050d15cc;font:13px sans-serif;letter-spacing:.1em;color:var(--ice);transition:.4s var(--e)}
 .pf2 i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:300 27px Georgia,serif;font-style:normal;background:radial-gradient(circle at 40% 35%,#fff,#bfe6ff 60%,#7cc8ff);color:#06304d;box-shadow:0 0 26px #48aaff88;animation:bob 3s ease-in-out infinite}
 .pf2:hover{transform:translateY(-5px);border-color:var(--ice);box-shadow:0 12px 40px #2a8fe055}.pf2:active{transform:scale(.95)}
+
+/* ===== carregamento: átomo + título imponente ===== */
+#ob0{position:relative;aspect-ratio:1;flex:none;width:clamp(120px,34vw,170px);height:clamp(120px,34vw,170px);margin:0 auto 18px}
+.lm{font:400 clamp(34px,11.5vw,76px) Georgia,'Times New Roman',serif!important;letter-spacing:.3em!important;padding-left:.3em!important;margin-bottom:10px!important;white-space:nowrap;text-shadow:0 0 24px #48aaff,0 0 64px #288edc}
+.lm i{animation:lin 1.1s var(--e) backwards;animation-delay:calc(var(--i)*.14s + .2s)}
+@keyframes lin{from{opacity:0;filter:blur(14px);letter-spacing:.6em}}
+.ls{font:clamp(9px,2.6vw,12px) sans-serif;letter-spacing:.6em;padding-left:.6em;color:#8cc8f0;margin-bottom:34px;animation:lin 1.4s var(--e) 1s backwards}
+.lt{margin-top:22px!important}
+#ob0 #fx{position:absolute;left:50%;top:50%;width:230%;height:230%;transform:translate(-50%,-50%);pointer-events:none}
+/* ===== celular ===== */
+html,body{height:100%;height:100dvh;overscroll-behavior:none;touch-action:manipulation}
+.pg{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+button,.btn,.chip,.tool,.ar,.pf2,.vol,.orbs i{touch-action:manipulation}
+.scr{height:100dvh;min-height:-webkit-fill-available}
+@media(hover:none){.btn:hover{transform:none;box-shadow:none;border-color:#3d84b8}.btn:hover:before{left:-60%}.vol.ok:hover{translate:none}.pf2:hover{transform:none;box-shadow:none}#bk:hover{translate:none}}
+@media(pointer:coarse){input[type=range]{height:44px}.tool{width:48px;height:48px}.ar{min-width:46px;min-height:46px}.btn{min-height:44px}}
+@media(max-width:420px){.in{width:90vw}.dock{right:calc(4px + env(safe-area-inset-right,0px));gap:8px}.tool{width:42px;height:42px}.lm{letter-spacing:.2em!important;padding-left:.2em!important}.sc{height:210px}.box{padding:16px}}
+@media(max-height:560px){#ob0{width:80px;height:80px;margin-bottom:4px}.lm{font-size:34px!important}.ls{margin-bottom:14px}#ph{display:none}}
+
+/* ===== átomo CSS (não deforma, leve) ===== */
+#ob0{--u:clamp(110px,32vw,150px);width:var(--u)!important;height:var(--u)!important;aspect-ratio:1;position:relative;flex:none;margin:0 auto 22px!important}
+#ob0 *{box-sizing:border-box}
+#ob0 .nu{position:absolute;left:50%;top:50%;width:24%;height:24%;margin:-12% 0 0 -12%;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fff,#bfe6ff 42%,#48aaff 85%);box-shadow:0 0 22px 5px #48aaffaa,0 0 56px 12px #288edc55;animation:nup 2.8s ease-in-out infinite}
+@keyframes nup{50%{transform:scale(1.12)}}
+#ob0 .rg{position:absolute;inset:0;display:block;transform:rotate(var(--t))}
+#ob0 .rg:before{content:"";position:absolute;left:5%;right:5%;top:34%;bottom:34%;border:1px solid #82cdff40;border-radius:50%}
+#ob0 .ox,#ob0 .oy{position:absolute;left:50%;top:50%;display:block;width:0;height:0}
+#ob0 .ox{animation:oxa var(--d) ease-in-out infinite alternate}
+#ob0 .oy{animation:oya var(--d) ease-in-out infinite alternate;animation-delay:calc(var(--d)*-.5)}
+@keyframes oxa{from{transform:translateX(calc(var(--u)*-.45))}to{transform:translateX(calc(var(--u)*.45))}}
+@keyframes oya{from{transform:translateY(calc(var(--u)*-.16))}to{transform:translateY(calc(var(--u)*.16))}}
+#ob0 em{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #8fd0ffcc}
+#ob0:after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #aee0ff;opacity:0;pointer-events:none}
+#ob0.bm .nu{animation:nub .7s ease-out}
+#ob0.bm:after{animation:rgb .8s ease-out}
+@keyframes nub{50%{transform:scale(1.7);box-shadow:0 0 40px 14px #bfe6ff,0 0 90px 26px #48aaff88}}
+@keyframes rgb{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(2.2)}}
+#ld>div{width:100%;max-width:100%}
+.lm{font-size:clamp(28px,9.6vw,76px)!important;letter-spacing:.22em!important;padding-left:.22em!important}
+@media(max-height:560px){#ob0{--u:80px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ilan" viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v10a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L8 7zM8 7h8M12 13v2"/><path d="M4.500 2.500l1 1M19.500 2.500l-1 1M3.500 7h1.500M19 7h1.500"/></symbol><symbol id="imk" viewBox="0 0 24 24"><path d="M14.500 3.500l6 6-8.500 8.500H8l-2-2v-4zM6 16l-3 3v1.500h4.500L9 19M12 6l6 6"/></symbol></svg>
 <canvas id="bg"></canvas>
-<div class="scr" id="ld"><canvas id="fx"></canvas><div style="position:relative;z-index:1"><div class="lm" id="lm"><i>U</i><i>L</i><i>T</i><i>R</i><i>U</i><i>M</i></div><div class="dw"><div class="bloom" id="bm"></div><div class="dots" id="dd"></div></div><div class="lt">CARREGAMENTO...</div><div id="pc">0%</div><div id="ph"></div></div></div>
+<div class="scr" id="ld"><div style="position:relative;z-index:1"><div id="ob0"><i class="nu"></i><b class="rg" style="--t:0deg;--d:1.5s"><span class="ox"><span class="oy"><em></em></span></span></b><b class="rg" style="--t:60deg;--d:2s"><span class="ox"><span class="oy"><em></em></span></span></b><b class="rg" style="--t:-60deg;--d:1.15s"><span class="ox"><span class="oy"><em></em></span></span></b></div><div class="lm" id="lm"><i style="--i:0">U</i><i style="--i:1">L</i><i style="--i:2">T</i><i style="--i:3">R</i><i style="--i:4">U</i><i style="--i:5">M</i></div><div class="ls">ACERVO DE CONHECIMENTO</div><div class="dw"><div class="bloom" id="bm"></div><div class="dots" id="dd"></div></div><div class="lt">CARREGAMENTO...</div><div id="pc">0%</div><div id="ph"></div></div></div>
 <div class="scr off" id="oi"><div><div class="face"><i class="halo"></i><i class="halo"></i><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring0" cx="60" cy="60" r="54" stroke-width="2" pathLength="1"/><ellipse class="eye" cx="42" cy="48" rx="5" ry="8"/><ellipse class="eye" cx="78" cy="48" rx="5" ry="8"/><path class="smile" d="M34 72 Q60 100 86 72" stroke-width="5" pathLength="1"/></svg><span class="spk" style="left:-34px;top:8px">✦</span><span class="spk" style="right:-30px;top:30px;animation-delay:.9s">✦</span><span class="spk" style="right:4px;bottom:-16px;animation-delay:1.7s">✦</span></div><div class="hi">OI, QUE BOM TER VOCÊ AQUI</div><h2>Que você tenha a melhor experiência.</h2><p>Respire fundo, fique à vontade e aproveite cada página.</p><button class="btn" id="oib">VAMOS LÁ</button></div></div>
 <div class="scr off" id="rt"><div class="rti"><div class="hi" style="animation-delay:.1s">ULTRUM · DE VOLTA</div><h2 style="animation-delay:.3s"></h2><p style="animation-delay:.5s">Continue de onde parou ou comece uma nova sessão.</p><div class="pl" style="animation-delay:.7s"></div><button class="btn" id="ns" style="animation-delay:.9s">NOVA SESSÃO</button></div></div>
 <div class="scr off" id="cv"><div class="cvi"><div class="sm" style="margin:0 0 20px">ULTRUM CORPORATION</div><div class="wm">ULTRUM</div><div class="sm">ACERVO DE CONHECIMENTO</div><div class="ln" style="margin:30px auto"></div><input class="ni" id="ni" maxlength="40" placeholder="Seu nome" autocomplete="off" spellcheck="false" autocapitalize="words" aria-describedby="fb" style="animation-delay:1s"><div class="fb" id="fb" role="status" style="animation-delay:1.1s"></div><div class="rules" style="animation-delay:1.15s">COMO VOCÊ SE CHAMA?</div><button class="btn" id="en">ENTRAR</button></div></div>
@@ -370,7 +410,7 @@ body:before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;b
 <div id="knob" aria-label="Círculo da lanterna"></div><div id="tip" role="status"></div>
 <div class="dock"><button class="tool" id="tAa" aria-label="Tamanho do texto">Aa</button><button class="tool" id="tMk" aria-label="Marcador" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#imk"/></svg></button><button class="tool" id="tLan" aria-label="Lanterna de leitura" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#ilan"/></svg></button><div class="pal"><button data-c="azul" class="a" style="--c:#48aaff" aria-label="Azul"></button><button data-c="roxo" style="--c:#9a63ff" aria-label="Roxo"></button><button data-c="ouro" style="--c:#e8b64c" aria-label="Dourado"></button><button id="mclr">LIMPAR</button></div></div>
 <div id="toast" role="status"></div>
-<div id="intro"><div id="spot"></div><div class="ib"><h4>Conheça a lanterna</h4><p>Ela ilumina uma linha por vez, aumenta o texto e desfoca o resto.</p><p>1. Ligue a lanterna aqui embaixo.<br>2. Clique no círculo.<br>3. Arraste para a próxima linha, mesmo com o dedo fora do texto. Soltou, ela fica.</p><div class="row"><button class="btn" id="ino">DEPOIS</button><button class="btn" id="igo">EXPERIMENTAR</button></div><div class="arw">↓</div></div></div>
+<div id="intro"><div id="spot"></div><div class="ib"><h4>Conheça a lanterna</h4><p>Ela ilumina uma linha por vez, aumenta o texto e desfoca o resto.</p><p>1. Ligue a lanterna aqui embaixo.<br>2. <span class="clk">Clique</span> no círculo.<br>3. Arraste para a próxima linha, mesmo com o dedo fora do texto. Soltou, ela fica.</p><div class="row"><button class="btn" id="ino">DEPOIS</button><button class="btn" id="igo">EXPERIMENTAR</button></div><div class="arw">↓</div></div></div>
 <div class="nav"><button class="ar" id="pv">←</button><div id="pd"></div><button class="ar" id="nx">→</button></div></div>
 <button id="dbgb">DBG</button><div id="dbg"></div>
 <script>
@@ -394,22 +434,9 @@ let hiDone=0,hiT=0,hiAt=0;
 function hello(){const P=ld(PK,[]);if(P.length){showRT(P);return}hiAt=performance.now();$('#oi').classList.remove('off');hiT=setTimeout(toName,9000)}
 function toName(){if(hiDone)return;hiDone=1;clearTimeout(hiT);$('#oi').classList.add('off');$('#cv').classList.remove('off')}
 $('#oi').onclick=e=>{if(e.target.closest('#oib')||performance.now()-hiAt>2200)toName()};
-/* motor de energia do carregamento */
-const FX=(()=>{const c=$('#fx'),g=c.getContext('2d');let W,H,P=[],S=[],D=[],Rg=[],O=Array.from({length:16},(_,i)=>({a:i*.39,v:.9+Math.random()*.9,k:.8+Math.random()*.5})),bt=0,on=1,last=performance.now(),ac=0,da=0,pw=0;
-const rz=()=>{const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)};rz();addEventListener('resize',rz);
-const sp=(x,y,n,s)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,v=s*(.3+Math.random());S.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1})}};
-const dot=(x,y,r,a)=>{g.fillStyle=`rgba(90,180,255,${a*.25})`;g.beginPath();g.arc(x,y,r*3,0,7);g.fill();g.fillStyle=`rgba(225,246,255,${a})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
-(function fr(now){requestAnimationFrame(fr);if(!on)return;const dt=Math.min(.05,(now-last)/1000);last=now;if($('#ld').classList.contains('off')&&bt<=0){on=0;g.clearRect(0,0,W,H);return}
-bt-=dt;pw+=dt;const q=$('#lm').getBoundingClientRect(),cx=q.left+q.width/2,cy=q.top+q.height/2;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
-const gr=g.createRadialGradient(cx,cy,0,cx,cy,170+30*Math.sin(pw*3)+(bt>0?260*bt:0));gr.addColorStop(0,`rgba(120,200,255,${.28+(bt>0?.5*bt:0)})`);gr.addColorStop(1,'rgba(40,120,220,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
-ac+=dt;while(ac>.045){ac-=.045;P.push({s:Math.random()<.5?-1:1,y:cy+(Math.random()-.5)*H*.55,u:0,a:Math.random()*6.283,w:20+Math.random()*50,d:1.1+Math.random()*.7,px:0,py:0})}
-da+=dt;while(da>.3){da-=.3;D.push({x:Math.random()*W,y:-8,vy:0,w:Math.random()*.6})}
-P=P.filter(p=>{p.u+=dt/p.d;const e=p.u*p.u*(3-2*p.u),sx=p.s<0?-8:W+8,x=sx+(cx-p.s*6-sx)*e,y=p.y+(cy-p.y)*e+Math.sin(p.u*16+p.a)*p.w*(1-p.u);if(p.px){g.strokeStyle=`rgba(150,215,255,${.5*p.u})`;g.lineWidth=2;g.beginPath();g.moveTo(p.px,p.py);g.lineTo(x,y);g.stroke()}p.px=x;p.py=y;dot(x,y,2+2*p.u,.4+.6*p.u);if(p.u>=1){sp(cx-p.s*6,cy,8,260);Rg.push({x:cx-p.s*6,y:cy,r:4,l:1});return false}return true});
-for(const o of O){o.a+=o.v*dt;for(let k=0;k<7;k++){const a=o.a-k*.09,rx=q.width/2+30+o.k*26,ry=34+o.k*14;dot(cx+Math.cos(a)*rx,cy+Math.sin(a)*ry,2.2-k*.25,(1-k/7)*.8)}}
-D=D.filter(d=>{if(d.w>0){d.w-=dt;g.fillStyle='rgba(150,215,255,.5)';g.beginPath();g.arc(d.x,0,3+d.w*6,0,7);g.fill();return true}d.vy+=620*dt;d.y+=d.vy*dt;g.strokeStyle='rgba(120,200,255,.4)';g.lineWidth=2;g.beginPath();g.moveTo(d.x,d.y-d.vy*.05);g.lineTo(d.x,d.y);g.stroke();dot(d.x,d.y,3,.9);if(d.y>H-24){sp(d.x,H-24,6,150);Rg.push({x:d.x,y:H-24,r:3,l:.8});return false}return true});
-S=S.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=240*dt;p.l-=dt*1.3;if(p.l<=0)return false;dot(p.x,p.y,1.6,p.l);return true});
-Rg=Rg.filter(r=>{r.r+=240*dt;r.l-=dt*1.5;if(r.l<=0)return false;g.strokeStyle=`rgba(170,225,255,${r.l*.7})`;g.lineWidth=1.5;g.beginPath();g.arc(r.x,r.y,r.r,0,7);g.stroke();return true})})(performance.now());
-return{boom(){const q=$('#lm').getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2;sp(x,y,90,520);for(let i=0;i<4;i++)Rg.push({x,y,r:4-i*4,l:1.2});bt=.9}}})();
+/* átomo em CSS */
+const FX={boom(){const o=$('#ob0');o&&o.classList.add('bm')}};
+if(matchMedia('(pointer:coarse)').matches)document.querySelectorAll('.clk').forEach(e=>e.textContent='Toque');
 /* loader */
 const PH=['Respire. Você está no lugar certo.','Cada página é um passo para o seu domínio.','Sua energia merece ser compreendida.','Calma e foco: o conhecimento está chegando.','Você é capaz de crescer sem limites.','Que a sua mente fique centrada.'];const R=innerWidth<520?12:innerWidth<860?15:18,N=innerWidth<520?22:innerWidth<860?24:34,dd=$('#dd');dd.innerHTML=Array.from({length:N},(_,i)=>`<i style="--s:${(3+i*R/(N-1)).toFixed(1)}px"></i>`).join('');
 {const d=[...dd.children],lt=$('.lt'),pc=$('#pc'),bm=$('#bm'),lm=$('#lm'),ph=$('#ph'),LT=[...lm.children],T0=performance.now(),DUR=5200,ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;let fin=0;
